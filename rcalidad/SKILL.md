@@ -124,7 +124,7 @@ Márcalo como **sospechoso** solo si una mención **posterior a la fecha base** 
 Que el TT siga en los standups como "Entregado, en espera de respuesta", "RSP" o "CEC" **no** es reapertura.
 Sí es reapertura que el caso pase de RSP, CEC o Cancelado a revisión o desarrollo (desde el 16/10/2026). Que pase de Entregado a revisión no lo es (antes del 16/10/2026 sí contaba), ni que pase de RSP a `REVPR` (corrección por observaciones al PR, desde el 28/10/2026; antes aparecía como "corrección para liberación"). Una vez iniciadas las pruebas (SDP, tester, integración) no hay reapertura: lo que encuentre el tester se corrige en el mismo TT hasta la LDP. No marques sospechosos en ese tramo. Los apoyos a soporte (tipo `AP`) nunca son reapertura.
 
-## Paso 4 — Resolver dudas con el usuario (preguntas a Jorge, varias por llamada)
+## Paso 4 — Resolver dudas con el usuario (agrupar las preguntas para Jorge)
 
 Pregunta antes de generar sobre:
 - cada línea de `noLeidos` (qué quiso decir; corrige el evento en `datos.json` solo con su respuesta);

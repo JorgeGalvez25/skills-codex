@@ -46,7 +46,7 @@ Instrucciones para el subagente:
 - Herramienta: `slack_read_channel` con `channel_id=C02CGD1D9NX`, `limit=100` y `oldest` = timestamp Unix
   de **hace ~12 días** (calcúlalo con cuidado a partir de la fecha de hoy; un error de año trae meses de
   mensajes y la salida se desborda). Si aun así se desborda, acorta la ventana en lugar de procesar el archivo.
-- Si el conector de Slack no está autorizado, díselo al usuario (autorizar en conexión de Slack en Codex) y detente.
+- Si el conector de Slack no está autorizado, díselo al usuario (autorizar la conexión de Slack en Codex) y detente.
 - Si algún mensaje relevante tiene hilo, léelo con `slack_read_thread`.
 
 ### Cómo son los mensajes

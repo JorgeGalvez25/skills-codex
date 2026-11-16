@@ -4,3 +4,9 @@ mtto-standup/aclaraciones.json
 ~$*
 Thumbs.db
 .DS_Store
+
+# Skills del sistema y skills ajenas a esta adaptación
+/.system/
+/commit/
+
+/mtto-acuerdos/data/

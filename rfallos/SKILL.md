@@ -93,7 +93,7 @@ Reglas de decisión:
 2. Si afecta **facturación individual al cliente** (no se puede emitir, cancelar o timbrar una factura): P2 si hay alternativa evidente; P1 si la estación no puede facturar.
 3. "Apoyo a soporte" se clasifica igual que un fallo, por lo que describe el título.
 4. Si el título es demasiado vago para decidir (ej. `PANEL CLIENTE- TIPO DE PAGO`), usa P3 y márcalo como dudoso en la entrega.
-5. **Pregunta antes de generar** (con preguntas a Jorge, varias preguntas por llamada) en estos casos:
+5. **Pregunta antes de generar** (agrupando las preguntas para Jorge) en estos casos:
    - el título admite razonablemente dos criticidades **y** la diferencia cambia el "Cumple" de ese caso (compara sus días hábiles contra ambos objetivos);
    - cualquier caso que vayas a clasificar como **P1**.
    Si la duda no cambia el resultado, decide tú y solo menciónalo en la entrega.

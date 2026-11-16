@@ -96,7 +96,7 @@
       "file": "limpieza-equipo/SKILL.md",
       "source": "claude",
       "originalSha256": "330ac75709a52a7b5166a15d57e8b70270bc67aed4dc5bd71bb634df9c797c55",
-      "adaptedSha256": "0fb6f9ca9ce5fa91584242469b20ccd27fca0a370b9e35c93f18570c3e25b3d6"
+      "adaptedSha256": "4ad0baab23669e9c47b74cdc84d82cbddbe7697d9c3051c57798e9262d5876a4"
     },
     {
       "file": "limpieza-equipo/references/caso-neoreblamy.md",
@@ -114,7 +114,7 @@
       "file": "limpieza-equipo/references/trampas.md",
       "source": "claude",
       "originalSha256": "a11bf7e1b411012c0af68d104a24e80c7634bfe270653b65526f1ce3764c85bc",
-      "adaptedSha256": "52102d0a8743a21c9268e7bf9cbf64b3d26e790d4c16142654d2f240e022367a"
+      "adaptedSha256": "d2959f29d5e7e827bd9cfc0fa7342ebca7c7417c3fd545ddffe84b9d864dfb61"
     },
     {
       "file": "limpieza-equipo/scripts/analisis-completo.ps1",
@@ -186,7 +186,7 @@
       "file": "mtto-acuerdos/SKILL.md",
       "source": "claude",
       "originalSha256": "c23877f231ccb1f7bb15eed2f393b83344323dd1bf6355e69f9340f385424341",
-      "adaptedSha256": "675e871bb0e7fa5afffc4d107b268952d90940ebf1642fb226e85c415624eab4"
+      "adaptedSha256": "c7c855b2e93cfed65a5be881ddb928070e75a8890a86b905b723b95d9234c38a"
     },
     {
       "file": "mtto-acuerdos/references/ejemplo-4.3.12.0.json",
@@ -210,7 +210,7 @@
       "file": "mtto-acuerdos/scripts/asignar.ps1",
       "source": "claude",
       "originalSha256": "a9c29353414558b9307d4dc5f9c01feefc80d98fd27759efcd814e383e7d5650",
-      "adaptedSha256": "660d427498dd0660c0c80d538fca906b3d0dabf0cfef81c79ded0fbf06f94431"
+      "adaptedSha256": "ac2710967e1733213824b6ab891acc765c12509496c8b105ac005040b20639d9"
     },
     {
       "file": "mtto-acuerdos/scripts/comun.ps1",
@@ -300,13 +300,13 @@
       "file": "mtto-fechas/SKILL.md",
       "source": "claude",
       "originalSha256": "2eb7f25d2c20cbcc6ed7066c49599be7a84be4d6dd643b1b56e48e55b41ba864",
-      "adaptedSha256": "430a403368d5acaa7d39dc0937a84b3cf8bed3aa93c6d6bc29dfcf95d408c1ad"
+      "adaptedSha256": "df20e034b440d0c176c9eacda8faca96e633150fe54cc69fc2b2d88ea19f397e"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
       "source": "claude",
       "originalSha256": "2bd2744f5cba3b8a9cab9753a71d7ca53f5458cea2a2f90904bfc4dbe8183751",
-      "adaptedSha256": "99f3a61d8928780658f347307c84f6bce1ad8c64f79059cace6f0fc2f474e87f"
+      "adaptedSha256": "f5e1141263cac45e2066ee371ffa84cb93ad730b7b3ac7cbc83bc6954ead886e"
     },
     {
       "file": "mtto-quincenal/scripts/hoja.js",
@@ -330,7 +330,7 @@
       "file": "mtto-rendimiento/SKILL.md",
       "source": "claude",
       "originalSha256": "8409425f9085dc8181e5ed99574b779d2bede88ccb4bfe55de55fd784bf54668",
-      "adaptedSha256": "71d5089871ce2c8ed82f7533c3f718982743d85cdd77ea729c36ef91b052defb"
+      "adaptedSha256": "4482690745cc8e550fb4ba528b2688212e91139b94451607350a5edd65b262b9"
     },
     {
       "file": "mtto-rendimiento/scripts/comun.js",
@@ -366,7 +366,7 @@
       "file": "mtto-revpr/SKILL.md",
       "source": "claude",
       "originalSha256": "43da3bf04ed96b686028aec2cf25fa680d4e21992c27a2baef1b39aa45927227",
-      "adaptedSha256": "783f6b5414ea5e0ed5f9726a00eac6251edc4001926356fb1627ede52576ba05"
+      "adaptedSha256": "6141433a02b6903263d77071dbba4d4e5313d2de3ef51ba64cc162ee65748270"
     },
     {
       "file": "mtto-revpr/references/indice.md",
@@ -420,13 +420,13 @@
       "file": "mtto-standup/SKILL.md",
       "source": "claude",
       "originalSha256": "e3f5d813e0ca3d486515ab925e80d1588f7ec0682cff7ba7d954bc7d44a045c8",
-      "adaptedSha256": "b76b90958357d73af5569297107feaff6c9148ab15b71beaa9b5ff0b0663b056"
+      "adaptedSha256": "3fbd3256eec23d1e9fb0ff0da8a5714d074255871d8e45451a8f77c748e0467e"
     },
     {
       "file": "mtto-standup/scripts/revisar.js",
       "source": "claude",
       "originalSha256": "d585d9adf5aea724400620131dc31dd11a042572fe715b6e2183b349dbcd32e1",
-      "adaptedSha256": "e8f12b63503995ee8fde0c6abeb5aa21f8ffe407544e3f0313c8859896f26d49"
+      "adaptedSha256": "66bcb242353b8c0891a0995dc1961ed30189337491ee46664e3f55f638b443a0"
     },
     {
       "file": "rcalidad/GUIA_CANAL.md",
@@ -438,7 +438,7 @@
       "file": "rcalidad/SKILL.md",
       "source": "claude",
       "originalSha256": "3cd422150310b1332af22f7fa64cbc078f245e76383074a49da4c9f02f3350e3",
-      "adaptedSha256": "05073966f1edcbaf66fd48f0798fe0cec859a5c8aeb7f72bee4d94d64e3b6883"
+      "adaptedSha256": "49a5ad179180e686f3bfbb98aad1f8cb53a005ce81da15e2c76bcff2f5e1548d"
     },
     {
       "file": "rcalidad/scripts/comun.js",
@@ -480,7 +480,7 @@
       "file": "rfallos/SKILL.md",
       "source": "claude",
       "originalSha256": "35c9d2db609cf3ca9e3d617269261735321dc2df0e65712abad1eee9a18a77ff",
-      "adaptedSha256": "9d2610e770352bbdeea0f2a04e1150824b87cf18d8f21929350229e2fdfa8632"
+      "adaptedSha256": "0929ef09a25a37ecdd0304dcea310dac0c69596b3923b07dda56ea74b7cee024"
     },
     {
       "file": "rfallos/scripts/comun.js",
@@ -516,7 +516,7 @@
       "file": "rpdf/SKILL.md",
       "source": "claude",
       "originalSha256": "017e993f21c8959a80de74356c6220ae1cb4abd5d5482eb0b673c0375c4d13ca",
-      "adaptedSha256": "042dcca69ba0c9ba7e4d0e6d806cc466b5432cb18937cf7cc92fe1d03206afba"
+      "adaptedSha256": "d288f9a790108d3e7700239b4b34682d7f5969c66d30e22dd14fdfeda6c43f65"
     },
     {
       "file": "rpdf/scripts/exportar-excel.ps1",
@@ -610,7 +610,7 @@
     },
     {
       "file": "limpieza-equipo/SKILL.md",
-      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"(?:haiku|sonnet)\"`\\)/g"
+      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"sonnet\"`\\)/g"
     },
     {
       "file": "limpieza-equipo/SKILL.md",
@@ -689,6 +689,14 @@
       "rule": "con Write ("
     },
     {
+      "file": "mtto-acuerdos/scripts/asignar.ps1",
+      "rule": "caché en references\\historial.csv"
+    },
+    {
+      "file": "mtto-acuerdos/scripts/asignar.ps1",
+      "rule": "$cache = Join-Path (Split-Path $PSScriptRoot -Parent) 'references\\historial.csv'"
+    },
+    {
       "file": "mtto-docu/SKILL.md",
       "rule": "$env:USERPROFILE\\.claude\\skills"
     },
@@ -718,7 +726,7 @@
     },
     {
       "file": "mtto-fechas/SKILL.md",
-      "rule": "conectores de claude.ai o `/mcp`"
+      "rule": "autorizar en conectores de claude.ai o `/mcp`"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
@@ -734,11 +742,11 @@
     },
     {
       "file": "mtto-quincenal/SKILL.md",
-      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"(?:haiku|sonnet)\"`\\)/g"
+      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"haiku\"`\\)/g"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
-      "rule": "AskUserQuestion"
+      "rule": "por cada uno con `AskUserQuestion`"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
@@ -770,7 +778,7 @@
     },
     {
       "file": "mtto-rendimiento/SKILL.md",
-      "rule": "AskUserQuestion"
+      "rule": "AskUserQuestion, varias por llamada"
     },
     {
       "file": "mtto-rendimiento/SKILL.md",
@@ -801,6 +809,10 @@
       "rule": "de 4 a 6 agentes,"
     },
     {
+      "file": "mtto-revpr/SKILL.md",
+      "rule": "con Edit"
+    },
+    {
       "file": "mtto-revpr/references/revisor.md",
       "rule": "cada `Agent` (subagent_type `general-purpose`, `model: opus`, `run_in_background: true`)"
     },
@@ -822,7 +834,7 @@
     },
     {
       "file": "mtto-standup/SKILL.md",
-      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"(?:haiku|sonnet)\"`\\)/g"
+      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"haiku\"`\\)/g"
     },
     {
       "file": "mtto-standup/SKILL.md",
@@ -831,6 +843,14 @@
     {
       "file": "mtto-standup/SKILL.md",
       "rule": "```bash"
+    },
+    {
+      "file": "mtto-standup/SKILL.md",
+      "rule": "C:\\Users\\jorge\\.codex\\skills\\mtto-standup\\aclaraciones.json"
+    },
+    {
+      "file": "mtto-standup/scripts/revisar.js",
+      "rule": "path.join(__dirname, '..', 'aclaraciones.json')"
     },
     {
       "file": "rcalidad/SKILL.md",
@@ -858,7 +878,7 @@
     },
     {
       "file": "rcalidad/SKILL.md",
-      "rule": "AskUserQuestion"
+      "rule": "AskUserQuestion, varias por llamada"
     },
     {
       "file": "rcalidad/SKILL.md",
@@ -890,7 +910,7 @@
     },
     {
       "file": "rfallos/SKILL.md",
-      "rule": "AskUserQuestion"
+      "rule": "con AskUserQuestion, varias preguntas por llamada"
     },
     {
       "file": "rfallos/SKILL.md",
@@ -914,7 +934,7 @@
     },
     {
       "file": "rpdf/SKILL.md",
-      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"(?:haiku|sonnet)\"`\\)/g"
+      "rule": "/\\(`Agent`, `subagent_type: \"general-purpose\"`, `model: \"sonnet\"`\\)/g"
     },
     {
       "file": "rpdf/SKILL.md",

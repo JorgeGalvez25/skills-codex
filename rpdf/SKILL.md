@@ -39,7 +39,7 @@ Requiere Excel y Word instalados (se usan por COM). No hay Python en el equipo.
    - `ERROR ...`: cualquier error o paso que excedió su tiempo límite.
    - `PNG ...`: una imagen por página, en `%TEMP%\rpdf_<nombre de la carpeta>\`.
 2. **Verifica visualmente** **solo las imágenes de páginas que vienen de Excel**. Las de Word salen fieles al original y no hace falta revisarlas.
-   Las imágenes cuestan muchos tokens: **no las leas tú**. Delega la revisión a un subagente (con `collaboration.spawn_agent`; elegir modelo y esfuerzo según el rol)
+   Las imágenes cuestan muchos tokens: **no las leas tú**. Delega la revisión a un subagente (con `collaboration.spawn_agent`, modelo de capacidad media y esfuerzo adecuado)
    pasándole las rutas de los `PNG` de Excel y estos criterios; en cada imagen debe comprobar que:
    - no haya texto cortado en títulos, encabezados ni celdas;
    - las gráficas aparezcan completas;

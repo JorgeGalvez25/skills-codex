@@ -14,8 +14,12 @@ $ErrorActionPreference = 'Stop'
 $utf8 = New-Object Text.UTF8Encoding $false
 $version = [version](Split-Path $Carpeta -Leaf)
 
-# --- Historial (caché en references\historial.csv; solo versiones con prueba cruzada, >= 4.3.7.0) ---
-$cache = Join-Path (Split-Path $PSScriptRoot -Parent) 'references\historial.csv'
+# --- Historial (caché en data\historial.csv; solo versiones con prueba cruzada, >= 4.3.7.0) ---
+$base = Split-Path $PSScriptRoot -Parent
+$datos = Join-Path $base 'data'
+[void][IO.Directory]::CreateDirectory($datos)
+$cache = Join-Path $datos 'historial.csv'
+if (-not (Test-Path -LiteralPath $cache)) { Copy-Item -LiteralPath (Join-Path $base 'references\historial.csv') -Destination $cache }
 $hist = @(if (Test-Path $cache) { Import-Csv $cache -Encoding UTF8 })
 $enCache = @($hist | ForEach-Object version | Select-Object -Unique)
 if (-not $Versiones) { $Versiones = Split-Path $Carpeta -Parent }

@@ -136,3 +136,5 @@ Desde la 4.3.7.0 no hay testers dedicados: el equipo de Mantenimiento (Martín R
 - El historial vive en `references\historial.csv` (caché); el script agrega solo las versiones nuevas (≥ 4.3.7.0 y anteriores a la actual) leyendo su Excel.
 - Los nombres se normalizan (Gamez/Gómez → **Susana Gámez**). `llenar.ps1` también corrige el Responsable y el Tester que ya estaban escritos en el Excel. Los casos sin informe cuentan con peso 1 y sin afinidad.
 - Si el equipo cambia, actualizar `$Equipo` en `comun.ps1`.
+
+El CSV versionado en references es la base inicial. La caché de trabajo se guarda en data/historial.csv, fuera de Git; las sincronizaciones conservan esa carpeta y no reemplazan el historial acumulado.

@@ -81,7 +81,7 @@ if ($LASTEXITCODE -ne 0) { throw "Falló el script Node" }
 Une `nuevos.json` a la caché (por `ts`) y arma un registro por caso. Para reconsolidar sin leer Slack, omite el segundo argumento.
 Revisa `dudas` y `eventos.noLeidos` del JSON (con `node -e`, sin volcar todo el archivo).
 
-## Paso 3 — Resolver dudas con Jorge (preguntas a Jorge, varias por llamada)
+## Paso 3 — Resolver dudas con Jorge (agrupar las preguntas para Jorge)
 
 - `dudas.sinDueno`: fallos de la relación o cambios sin standup ni responsable → ¿quién lo atendió? (opciones: los 4 colaboradores; "Otro" para Jorge o alguien de fuera, que se deja sin atribuir).
 - `dudas.variosDuenos`: TT en los standups de dos personas → ¿de quién es?

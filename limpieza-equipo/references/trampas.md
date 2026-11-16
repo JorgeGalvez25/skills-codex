@@ -9,9 +9,9 @@
 - En PowerShell 5.1 las colecciones WinRT no exponen `.Add()`: hay que usar `[ICollection[T]].GetMethod('Add').Invoke(...)`.
 - No existen `&&`, `||`, `?:` ni `??`.
 
-## Ejecución en Codex
+## Particularidades del arnés
 - Ejecutar procesos largos con `exec_command` y continuar con `write_stdin` usando el `session_id` devuelto. No asumir notificaciones automáticas.
-- Exportar el registro a un archivo nuevo para conservar la evidencia anterior.
+- Con `reg export ...`, omitir `/y` y usar un archivo nuevo para conservar la evidencia anterior.
 - El texto que pega el usuario es evidencia; no implica que Codex haya ejecutado esos comandos.
 
 ## Permisos

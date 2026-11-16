@@ -61,7 +61,7 @@ Con administrador usa el evento `Win32_ProcessStartTrace` y atrapa incluso los p
 & "$SK\scripts\extraer-fotogramas.ps1" -Video "<ruta.mp4>" -OutDir "$INC\fotogramas" -Step 3
 ```
 
-El script usa las APIs de Windows; no requiere ffmpeg ni Python. Los fotogramas son muchas imágenes: **no los leas tú**. Delega su lectura a un subagente (con `collaboration.spawn_agent`; elegir modelo y esfuerzo según el rol) con la carpeta `$INC\fotogramas` y pídele una lista compacta (proceso, descripción, CPU/memoria/red, fotogramas donde aparece) de lo que encuentre. Que lea todos los fotogramas y anote nombres raros, procesos de script (`Windows Based Script Host`), herramientas de control remoto y consumos anormales. Confírmalo después en el sistema real: una grabación no muestra rutas ni procesos padre.
+El script usa las APIs de Windows; no requiere ffmpeg ni Python. Los fotogramas son muchas imágenes: **no los leas tú**. Delega su lectura a un subagente (con `collaboration.spawn_agent`, modelo de capacidad media y esfuerzo adecuado) con la carpeta `$INC\fotogramas` y pídele una lista compacta (proceso, descripción, CPU/memoria/red, fotogramas donde aparece) de lo que encuentre. Que lea todos los fotogramas y anote nombres raros, procesos de script (`Windows Based Script Host`), herramientas de control remoto y consumos anormales. Confírmalo después en el sistema real: una grabación no muestra rutas ni procesos padre.
 
 ### Fase 1 · Auditoría (solo lectura)
 

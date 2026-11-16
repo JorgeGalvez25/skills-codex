@@ -38,12 +38,12 @@ de mensaje directo por colaborador y **solo dejas en Slack, como borrador, los q
 - `/mtto-standup respuestas`: solo el Paso 0 y su parte de los Pasos 4 y 5 (útil por la mañana, cuando ya contestaron la retro de la tarde anterior).
 
 **Script:** `C:\Users\jorge\.codex\skills\mtto-standup\scripts\revisar.js` (Node, sin dependencias). JSON de trabajo en el scratchpad.
-**Aclaraciones:** `C:\Users\jorge\.codex\skills\mtto-standup\aclaraciones.json` (persistente; el script lo lee solo; ver "Aclaraciones" al final).
+**Aclaraciones:** `C:\Users\jorge\.claude\skills\mtto-standup\aclaraciones.json` (persistente; el script lo lee solo; ver "Aclaraciones" al final).
 
 ## Delegación (ahorro de tokens)
 
 Las lecturas de Slack son mecánicas y voluminosas: **no las hagas tú**. Al empezar, calcula los timestamps con `node -e` y lanza en **un solo mensaje**
-dos subagentes en paralelo (con `collaboration.spawn_agent`; elegir modelo y esfuerzo según el rol), con las instrucciones exactas de los Pasos 0 y 1 marcadas como **[subagente]**:
+dos subagentes en paralelo (con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo), con las instrucciones exactas de los Pasos 0 y 1 marcadas como **[subagente]**:
 
 - **Lector del canal** (Paso 1) → escribe `<scratchpad>/standups.json`.
 - **Lector de DMs** (Paso 0, puntos 1–3) → escribe `<scratchpad>/retros.json`.
@@ -301,3 +301,5 @@ No tapa hallazgos: el script une la historia de `tt` con la de `nuevo`, como con
 (El archivo es JSON puro: sin los comentarios del ejemplo.) Haz cada aclaración lo más acotada posible: con `tt` o `texto`, y con `estatus` o `hasta`,
 para que no tape problemas nuevos. Una aclaración sin `regla`, `tt` ni `texto` taparía todo lo del colaborador: no la guardes así.
 Cuando revises, si una aclaración ya venció o su TT salió del standup, propón a Jorge quitarla.
+
+Claude y Codex comparten el archivo de aclaraciones indicado arriba; leer y guardar siempre en esa ruta, no en una copia local de Codex. Sigue siendo obligatoria la aprobación de Jorge para agregar o retirar entradas. Si la ruta compartida queda fuera de los permisos de escritura de la sesión, solicitar el permiso de ejecución necesario; no guardar una copia alternativa ni ampliar permisos de forma permanente.

@@ -11,6 +11,7 @@ const tracked = repo => git(repo, 'ls-files').split('\n').filter(Boolean);
 const originalFiles = tracked(claude);
 const secondaryFiles = tracked(antigravity);
 const skillNames = [...new Set([...originalFiles, ...secondaryFiles].filter(f => /^[^/]+\/SKILL.md$/.test(f)).map(f => f.split('/')[0]))].sort();
+const previousManifest = fs.existsSync(path.join(destination, 'sources.json')) ? JSON.parse(fs.readFileSync(path.join(destination, 'sources.json'), 'utf8')) : null;
 const entries = [];
 const changes = [];
 function replace(text, target, replacement, file, required = false) {
@@ -58,7 +59,8 @@ for (const name of skillNames) {
       r('C:/Users/jorge/.gemini/config/skills', 'C:/Users/jorge/.codex/skills');
       if (file.endsWith('.md')) {
         r(/^model: .+\n/gm, '');
-        r(/\(`Agent`, `subagent_type: "general-purpose"`, `model: "(?:haiku|sonnet)"`\)/g, '(con `collaboration.spawn_agent`; elegir modelo y esfuerzo según el rol)');
+        r(/\(`Agent`, `subagent_type: "general-purpose"`, `model: "haiku"`\)/g, '(con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo)');
+        r(/\(`Agent`, `subagent_type: "general-purpose"`, `model: "sonnet"`\)/g, '(con `collaboration.spawn_agent`, modelo de capacidad media y esfuerzo adecuado)');
         r(/\(`Agent`, `subagent_type: "general-purpose"`,\n`model: "haiku"`\)/g, '(con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo)');
         r(/\(`Agent`, `general-purpose`, `model: "haiku"`\)/g, '(con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo)');
         r(/\(`Agent`, `subagent_type: "general-purpose"`\)/g, '(con `collaboration.spawn_agent`)');
@@ -71,9 +73,14 @@ for (const name of skillNames) {
         r('`haiku`', 'modelo económico, esfuerzo bajo');
         r('`sonnet`', 'modelo de capacidad media');
         r('`SendMessage`', '`collaboration.send_message`');
+        r('por cada uno con `AskUserQuestion`', 'por cada uno');
+        r('con `AskUserQuestion`', 'mediante preguntas a Jorge');
+        r('con AskUserQuestion, varias preguntas por llamada', 'agrupando las preguntas para Jorge');
+        r('AskUserQuestion, varias por llamada', 'agrupar las preguntas para Jorge');
         r('AskUserQuestion', 'preguntas a Jorge');
-        r('conectores de claude.ai o `/mcp`', 'conexión de Slack en Codex');
+        r('con Edit', 'con `apply_patch`');
         r('autorizar en conectores de claude.ai o `/mcp`', 'autorizar la conexión de Slack en Codex');
+        r('conectores de claude.ai o `/mcp`', 'conexión de Slack en Codex');
         r('Cargar `slack_read_channel` con ToolSearch.', 'Descubrir `slack_read_channel` en las herramientas del conector de Slack.');
         r('Lo hace Claude directamente', 'Lo hace Codex directamente');
         r('Usa la herramienta PowerShell con un timeout amplio (unos 300000 ms).', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
@@ -98,7 +105,12 @@ for (const name of skillNames) {
         r('vuelva a abrir Claude Code sin ellos', 'continúe trabajando en Codex sin elevación');
         r('se cierra la sesión de Claude Code', 'puede cerrarse la sesión de Codex');
         r('Guarda antes el estado en memoria para poder retomar.', 'Guarda antes el estado del trabajo en un archivo de seguimiento para poder retomar.');
-        r(/## Arnés de Claude Code\n[\s\S]*?(?=\n## Permisos)/, '## Ejecución en Codex\n- Ejecutar procesos largos con `exec_command` y continuar con `write_stdin` usando el `session_id` devuelto. No asumir notificaciones automáticas.\n- Exportar el registro a un archivo nuevo para conservar la evidencia anterior.\n- El texto que pega el usuario es evidencia; no implica que Codex haya ejecutado esos comandos.\n');
+        r(/## Arnés de Claude Code\n[\s\S]*?(?=\n## Permisos)/, '## Particularidades del arnés\n- Ejecutar procesos largos con `exec_command` y continuar con `write_stdin` usando el `session_id` devuelto. No asumir notificaciones automáticas.\n- Con `reg export ...`, omitir `/y` y usar un archivo nuevo para conservar la evidencia anterior.\n- El texto que pega el usuario es evidencia; no implica que Codex haya ejecutado esos comandos.\n');
+        if (file === 'mtto-standup/SKILL.md') {
+          r('C:\\Users\\jorge\\.codex\\skills\\mtto-standup\\aclaraciones.json', 'C:\\Users\\jorge\\.claude\\skills\\mtto-standup\\aclaraciones.json', true);
+          text += '\nClaude y Codex comparten el archivo de aclaraciones indicado arriba; leer y guardar siempre en esa ruta, no en una copia local de Codex. Sigue siendo obligatoria la aprobación de Jorge para agregar o retirar entradas. Si la ruta compartida queda fuera de los permisos de escritura de la sesión, solicitar el permiso de ejecución necesario; no guardar una copia alternativa ni ampliar permisos de forma permanente.\n';
+        }
+        if (file === 'mtto-acuerdos/SKILL.md') text += '\nEl CSV versionado en references es la base inicial. La caché de trabajo se guarda en data/historial.csv, fuera de Git; las sincronizaciones conservan esa carpeta y no reemplazan el historial acumulado.\n';
         if (file === 'mtto-quincenal/SKILL.md') {
           r('cd "C:/Users/jorge/.codex/skills/mtto-quincenal/scripts"\n', '', true);
           r('node hoja.js', 'node "C:/Users/jorge/.codex/skills/mtto-quincenal/scripts/hoja.js"', true);
@@ -111,12 +123,29 @@ for (const name of skillNames) {
           if (files.includes(`${name}/scripts/package-lock.json`)) text += '\nAntes de ejecutar los scripts Node, comprobar sus dependencias y, si faltan, ejecutar `npm ci` con `workdir` en la carpeta `scripts` de esta skill. No copiar `node_modules` desde otro asistente ni versionarlo.\n';
         }
       }
+      if (file === 'mtto-standup/scripts/revisar.js') {
+        r("path.join(__dirname, '..', 'aclaraciones.json')", "'C:/Users/jorge/.claude/skills/mtto-standup/aclaraciones.json'", true);
+      }
+      if (file === 'mtto-acuerdos/scripts/asignar.ps1') {
+        r('caché en references\\historial.csv', 'caché en data\\historial.csv', true);
+        r("$cache = Join-Path (Split-Path $PSScriptRoot -Parent) 'references\\historial.csv'", "$base = Split-Path $PSScriptRoot -Parent\n$datos = Join-Path $base 'data'\n[void][IO.Directory]::CreateDirectory($datos)\n$cache = Join-Path $datos 'historial.csv'\nif (-not (Test-Path -LiteralPath $cache)) { Copy-Item -LiteralPath (Join-Path $base 'references\\historial.csv') -Destination $cache }", true);
+      }
       if (file === 'limpieza-equipo/scripts/vigilar-procesos.ps1') {
         r('^(claude|gk)\\.exe$', '^(claude|gk|agy|antigravity|GeminiAppLauncher|codex|codex-exec)\\.exe$', true);
       }
       output = Buffer.concat([bom && file.endsWith('.ps1') ? Buffer.from([239,187,191]) : Buffer.alloc(0), Buffer.from(text)]);
     }
     const target = path.join(destination, file);
+    if (file === 'mtto-acuerdos/references/historial.csv' && fs.existsSync(target)) {
+      const previous = previousManifest?.files.find(entry => entry.file === file);
+      const existing = fs.readFileSync(target);
+      if (previous && crypto.createHash('sha256').update(existing).digest('hex') !== previous.adaptedSha256) {
+        const cache = path.join(destination, 'mtto-acuerdos/data/historial.csv');
+        if (fs.existsSync(cache)) throw new Error('Historial local modificado y caché existente: conciliar antes de sincronizar');
+        fs.mkdirSync(path.dirname(cache), { recursive: true });
+        fs.writeFileSync(cache, existing);
+      }
+    }
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, output);
     entries.push({ file, source: source === claude ? 'claude' : 'antigravity', originalSha256: crypto.createHash('sha256').update(input).digest('hex'), adaptedSha256: crypto.createHash('sha256').update(output).digest('hex') });

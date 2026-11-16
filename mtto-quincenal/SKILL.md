@@ -42,7 +42,7 @@ Columnas (desde `13-10`): **Desarrollador | Caso | Estatus | Observaciones | Fec
 4. **Casos de la hoja anterior sin información en #mtto** (no se pueden ligar a ningún TT ni mención del periodo): se incluyen igual, con el texto de Caso y Observaciones de la hoja anterior,
    con el Estatus de la hoja anterior (si no tenía, `Proceso`), sin fecha y con una `nota` (comentario de celda) "Sin información en #mtto del dd/mm al dd/mm. Revisar." Jorge decide qué hacer con ellos.
 5. **Trabajo sin número de caso y apoyos a soporte** (actividades sin TT##### en el standup: "pendiente de caso", `TTsinidN`, fallos sin TT, pilotos, apoyos sueltos, y los casos de tipo `AP`): **no se incluye**,
-   pero **antes de generar** pregúntale a Jorge por cada uno con `preguntas a Jorge` (incluir con el texto propuesto / dejar fuera). Cursos, reuniones, documentación para la scrum, informes y eventos internos no son trabajo de caso: ignóralos sin preguntar.
+   pero **antes de generar** pregúntale a Jorge por cada uno (incluir con el texto propuesto / dejar fuera). Cursos, reuniones, documentación para la scrum, informes y eventos internos no son trabajo de caso: ignóralos sin preguntar.
 6. Si la hoja `dd-mm` ya existe, pregunta antes de usar `--sobrescribir`. Nunca modifiques las hojas anteriores ni `CambiosProceso.xlsm`.
 
 ## Paso 1 — Leer la hoja anterior y los títulos
@@ -56,7 +56,7 @@ node "C:/Users/jorge/.codex/skills/mtto-quincenal/scripts/hoja.js" titulos "C:/U
 
 ## Paso 2 — Leer #mtto del periodo (subagente)
 
-**No leas el canal tú.** Calcula el `oldest` y delega a un subagente (con `collaboration.spawn_agent`; elegir modelo y esfuerzo según el rol), lanzado
+**No leas el canal tú.** Calcula el `oldest` y delega a un subagente (con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo), lanzado
 **en el mismo mensaje** que los comandos del Paso 1 para que corran en paralelo. Pásale los puntos de abajo y pídele que escriba
 `<scratchpad>/estado_mtto.json` y responda solo con la ruta, el rango leído y cuántos standups por desarrollador:
 

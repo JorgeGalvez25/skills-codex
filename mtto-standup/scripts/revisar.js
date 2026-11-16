@@ -6,7 +6,7 @@
 // y Jorge aceptó) no se reportan como hallazgo: pasan a "aclarados" con la nota.
 const fs = require('fs');
 const path = require('path');
-const ARCH_ACLARACIONES = path.join(__dirname, '..', 'aclaraciones.json');
+const ARCH_ACLARACIONES = 'C:/Users/jorge/.claude/skills/mtto-standup/aclaraciones.json';
 
 const DIAS_ESTANCADO = 5;      // días hábiles con el mismo estatus
 const DIAS_SIN_CASO = 5;       // días hábiles con trabajo "pendiente de caso" o sin TT
