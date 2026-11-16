@@ -1,0 +1,80 @@
+---
+name: comisiones-colaboradores
+description: Genera el Excel de comisiones de cada colaborador (Mantenimiento_Comisiones_<Mes>_<año>_<Nombre_Apellido>.xlsx en PorBeneficiario), con importes fijos en lugar de las fórmulas de porcentaje y solo las filas que le tocan a cada quien. Se ejecuta desde la carpeta del mes (C:\Users\jorge\Dropbox\MTTO\Reportes Mensuales\Comisiones\<año>\YYYYMM-Mes) y toma los valores del concentrado del mes. Si los Excel ya existen, deja en Outlook un borrador por colaborador con su archivo adjunto. Usar cuando digan "/comisiones-colaboradores", "genera los archivos por beneficiario", "el excel de cada colaborador", "reportes por beneficiario", "comisiones sin fórmulas de cada uno" o "manda el reporte de comisiones a cada colaborador".
+---
+
+## Ejecución en Codex
+
+- Ejecutar los comandos con `exec_command` en PowerShell y `workdir` en la carpeta de trabajo indicada. Para procesos largos, recuperar el `session_id` y continuar con `write_stdin`; el límite de espera de una llamada no cancela el proceso. No inventar parámetros `timeout` ni asumir notificaciones de término. Mantener al usuario informado durante la ejecución.
+- `<scratchpad>` es una carpeta temporal exclusiva de esta tarea, con ruta absoluta. Crear allí los JSON y archivos intermedios; escribir JSON como UTF-8, nunca con la redirección predeterminada de PowerShell 5.1 (UTF-16).
+- Leer texto con `Get-Content -Encoding UTF8` y búsquedas con `rg`; usar `view_image` para imágenes y las herramientas disponibles de PDF para PDF. Escribir archivos con `apply_patch` o APIs de archivos, conservando el BOM de los scripts PowerShell.
+- Los subagentes se crean con `collaboration.spawn_agent`, se consultan con `collaboration.send_message` o `followup_task` y se esperan con `wait_agent`. Lanzar trabajos independientes antes de esperar y procesar por tandas si se alcanza el límite de agentes de la sesión. Para elegir modelo/esfuerzo por tarea usar `fork_turns: "none"` y proporcionar todo el contexto necesario. Usar un modelo económico disponible para búsqueda y lectura; mayor capacidad/esfuerzo para revisión o contexto complejo. Si no se puede elegir, usar el disponible.
+- Las preguntas de negocio o autorizaciones exigidas por esta skill siguen siendo obligatorias. Usar preguntas en el chat o `request_user_input_async` si está disponible y esperar la respuesta antes de ejecutar el paso que dependa de ella.
+
+
+# Comisiones por colaborador (/comisiones-colaboradores)
+
+Generas un Excel por beneficiario a partir del concentrado del mes. Va después de `/comisiones-final`.
+Los archivos los crea **siempre** `scripts/colaboradores.ps1` a partir de la plantilla de la skill, nunca a mano.
+
+- **Carpeta de la skill:** `C:\Users\jorge\.codex\skills\comisiones-colaboradores`.
+- **Carpeta del mes** (`$MES`): la carpeta de trabajo actual, con nombre `YYYYMM-Mes`.
+- **Origen:** `$MES\Mantenimiento_Comisiones_<Mes>_<año>.xlsx`, tal como esté guardado.
+- **Salida:** `$MES\PorBeneficiario\Mantenimiento_Comisiones_<Mes>_<año>_<Nombre_Apellido>.xlsx`.
+- **Plantilla:** `plantillas\Beneficiario.xlsx`. Es el archivo de Jorge de agosto 2026; el script cambia el nombre y el número de cada persona.
+- El script corre en PowerShell 5.1, usa Excel por COM y está guardado en UTF-8 con BOM. Si lo editas, consérvalo con BOM.
+
+## Reglas (fijas)
+
+| Concepto | Valor |
+|---|---|
+| Quién recibe archivo | Cada beneficiario con total mayor a cero (columnas R:V del concentrado), excepto Jorge Gálvez |
+| Nombre y número | Del concentrado: nombre en la fila 6 y número en la fila 5 de R:V |
+| Filas | Solo las de externos (7 a 9) e internos (15 a 28) donde la persona tiene importe; la de Mejoras va primero en internos |
+| Columnas B:I | Los valores calculados del concentrado, sin fórmulas |
+| Columna J | Lo que le toca a la persona, como importe fijo |
+| Totales y resumen | Fórmulas `SUM` y referencias, igual que la plantilla |
+| Tabla sin filas | Queda solo la fila de total en ceros |
+
+## Paso 1 — Generar
+
+Primero revisa `$MES\PorBeneficiario`. Si ya hay archivos `Mantenimiento_Comisiones_<Mes>_<año>_*.xlsx`, omite este paso y el Paso 2, y ve directo al Paso 3. Solo regenéralos si el usuario lo pide.
+
+```powershell
+& 'C:\Users\jorge\.codex\skills\comisiones-colaboradores\scripts\colaboradores.ps1'
+```
+
+Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`. Agrega `-Sobrescribir` solo si el usuario lo autoriza; sin esa opción, el script se detiene si un archivo ya existe.
+
+Si falla porque el archivo está abierto, pide al usuario que lo cierre y vuelve a correrlo.
+
+## Paso 2 — Entregar (en el chat, breve)
+
+1. Una tabla: beneficiario, total y archivo.
+2. La suma de los archivos contra el total del concentrado sin la parte de Jorge. Si no cuadran, dilo.
+
+Si en esta ejecución generaste los Excel, aquí terminas: **no hagas borradores**. Los borradores se hacen en una ejecución posterior de la skill, cuando los Excel ya existan.
+
+## Paso 3 — Borradores en Outlook (solo si los Excel ya estaban generados)
+
+```powershell
+& 'C:\Users\jorge\.codex\skills\comisiones-colaboradores\scripts\correos.ps1'
+```
+
+Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`. Por cada Excel de `PorBeneficiario`, el script deja un borrador en Outlook con ese archivo adjunto, tal como esté guardado. **No lo envía.** Si ya había un borrador con el mismo asunto para esa persona, lo borra y crea uno nuevo. Si un Excel está abierto, se detiene; pide al usuario que lo cierre y vuelve a correrlo.
+
+Redacción fija, tomada de los que Jorge envió en agosto 2026 (`<mes>` en minúscula; el de pago es el mes siguiente, con su año):
+
+- **Para:** `<nombre><apellido>@igas.com.mx`, en minúsculas y sin acentos (p. ej. `saulolopez@igas.com.mx`).
+- **Asunto:** `Reporte de comisiones <mes> <año>`
+- **Cuerpo:**
+
+```
+Comisiones de <mes> pagadas en <mes de pago> <año de pago>.
+
+
+Jorge Armando Gálvez Martínez
+Analista - Desarrollador
+```
+
+En el chat, entrega la lista de borradores (persona, correo y fecha de guardado del Excel) y cuáles reemplazaron a uno anterior.

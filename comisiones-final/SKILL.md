@@ -1,0 +1,91 @@
+---
+name: comisiones-final
+description: Genera el concentrado mensual de comisiones de Mantenimiento (Mantenimiento_Comisiones_<Mes>_<año>.xlsx). Se ejecuta desde la carpeta del mes (C:\Users\jorge\Dropbox\MTTO\Reportes Mensuales\Comisiones\<año>\YYYYMM-Mes), toma como base el concentrado del mes anterior, llena los cambios externos con el externos.PDF del mes y los internos con los HorasCambioTT#####.xlsx de CambiosInternos tal como estén guardados, y conserva igual la hoja Mejoras. Usar cuando digan "/comisiones-final", "genera el concentrado de comisiones", "archivo final de comisiones" o "Mantenimiento_Comisiones del mes".
+---
+
+## Ejecución en Codex
+
+- Ejecutar los comandos con `exec_command` en PowerShell y `workdir` en la carpeta de trabajo indicada. Para procesos largos, recuperar el `session_id` y continuar con `write_stdin`; el límite de espera de una llamada no cancela el proceso. No inventar parámetros `timeout` ni asumir notificaciones de término. Mantener al usuario informado durante la ejecución.
+- `<scratchpad>` es una carpeta temporal exclusiva de esta tarea, con ruta absoluta. Crear allí los JSON y archivos intermedios; escribir JSON como UTF-8, nunca con la redirección predeterminada de PowerShell 5.1 (UTF-16).
+- Leer texto con `Get-Content -Encoding UTF8` y búsquedas con `rg`; usar `view_image` para imágenes y las herramientas disponibles de PDF para PDF. Escribir archivos con `apply_patch` o APIs de archivos, conservando el BOM de los scripts PowerShell.
+- Los subagentes se crean con `collaboration.spawn_agent`, se consultan con `collaboration.send_message` o `followup_task` y se esperan con `wait_agent`. Lanzar trabajos independientes antes de esperar y procesar por tandas si se alcanza el límite de agentes de la sesión. Para elegir modelo/esfuerzo por tarea usar `fork_turns: "none"` y proporcionar todo el contexto necesario. Usar un modelo económico disponible para búsqueda y lectura; mayor capacidad/esfuerzo para revisión o contexto complejo. Si no se puede elegir, usar el disponible.
+- Las preguntas de negocio o autorizaciones exigidas por esta skill siguen siendo obligatorias. Usar preguntas en el chat o `request_user_input_async` si está disponible y esperar la respuesta antes de ejecutar el paso que dependa de ella.
+
+
+# Concentrado mensual de comisiones (/comisiones-final)
+
+Generas el archivo final con todas las comisiones del mes, con las mismas fórmulas y el mismo formato del mes anterior.
+Va después de `/comisiones-internos` (que crea los `HorasCambioTT#####.xlsx`) y de que el usuario los haya revisado o editado.
+
+- **Carpeta de la skill:** `C:\Users\jorge\.codex\skills\comisiones-final`.
+- **Carpeta del mes** (`$MES`): la carpeta de trabajo actual, con nombre `YYYYMM-Mes` (por ejemplo `202609-Septiembre`).
+- **Base:** `Mantenimiento_Comisiones_<Mes>_<año>.xlsx` de la carpeta del mes anterior. En enero se busca en la carpeta del año anterior.
+- **Títulos de los cambios:** `C:\Users\jorge\Dropbox\MTTO\ReportesMTTO\CambiosProceso.xlsm` (columna A = ID, columna B = Descripción).
+- El script corre en PowerShell 5.1, usa Excel por COM y está guardado en UTF-8 con BOM. Si lo editas, consérvalo con BOM.
+
+## Reglas (fijas)
+
+**Cambios externos** (filas 7 a 9 de la hoja del mes):
+
+| Concepto | Valor |
+|---|---|
+| Fuente | `externos.PDF` de la carpeta del mes (Reporte de Comisiones por Vendedor) |
+| Cliente JAG (`001132-JAG AUTOSERVICIOS`) | Concepto `Póliza Mantenimiento`; siempre es de **Martin** |
+| Otros clientes | Concepto `CAMBIO EXTERNO`; el beneficiario lo indica el usuario |
+| Reparto | 15 % Jorge y 85 % el beneficiario |
+
+**Cambios internos** (filas 16 a 28):
+
+| Concepto | Valor |
+|---|---|
+| Fuente | `CambiosInternos\<Colaborador>\HorasCambioTT#####.xlsx`, tal como estén guardados |
+| Orden | Por número de TT |
+| Fecha | La primera fecha de la columna D del HorasCambio |
+| Solicitó / Cliente | `Ing. Jorge Orduño` / `IMAGENSOFT` |
+| Concepto | Título de CambiosProceso sin espacios alrededor de los guiones |
+| Importe | El "Importe Total" del HorasCambio, con las ediciones del usuario |
+| Comisión | 15 % del importe |
+| Reparto | 25 % Jorge y 75 % el colaborador (la carpeta). Columnas: J Jorge, K Susana, L Martin, M Saulo, N Miguel |
+
+**Mejoras:** la hoja Mejoras y la fila 15 ("Mejora a productos i-Gas", con su reparto) se conservan exactas del mes anterior.
+
+Solo quedan visibles las filas con datos; las demás de cada tabla se ocultan.
+
+## Paso 1 — Leer los cambios externos
+
+Lee `$MES\externos.PDF` con las herramientas de PDF disponibles; extrae texto y verifica visualmente las páginas necesarias. De cada factura toma: factura (`FI-######`), fecha, recibo (`RI-######`), cliente, importe pagado y porcentaje de comisión.
+
+- Si un cliente no es JAG, pregunta al usuario a quién le corresponde (Jorge, Susana, Martin, Saulo o Miguel). No lo supongas.
+- Si no hay PDF, pregunta al usuario si el mes no tuvo cambios externos.
+
+Escribe un JSON en el scratchpad (no en la carpeta del mes):
+
+```json
+[
+  { "Factura": "FI-019209", "Fecha": "04/08/2026", "Recibo": "RI-036866", "Cliente": "001132-JAG AUTOSERVICIOS", "Importe": 15600, "Pct": 0.1 },
+  { "Factura": "FI-019300", "Fecha": "15/09/2026", "Recibo": "RI-037100", "Cliente": "000123-OTRO CLIENTE", "Importe": 8000, "Pct": 0.1, "Beneficiario": "Saulo" }
+]
+```
+
+`Fecha` va en `dd/MM/yyyy`. `Beneficiario` solo es necesario cuando el cliente no es JAG.
+
+## Paso 2 — Generar
+
+```powershell
+& 'C:\Users\jorge\.codex\skills\comisiones-final\scripts\concentrado.ps1' -Externos '<ruta del JSON>'
+```
+
+Si no hay externos, omite `-Externos`. Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`. Agrega `-Sobrescribir` solo si el usuario lo autoriza; sin esa opción, el script se detiene si el archivo ya existe.
+
+Si falla:
+
+- `no está en CambiosProceso.xlsm`: pregunta al usuario el título del caso. No lo inventes.
+- `no tiene fechas en la columna D`: ese HorasCambio se generó sin fechas; pide al usuario la fecha del primer registro y escríbela en D2.
+- El archivo está abierto: pide al usuario que lo cierre y vuelve a correrlo.
+
+## Paso 3 — Entregar (en el chat, breve)
+
+1. El concentrado base que se usó.
+2. La tabla de internos (TT, colaborador, fecha, importe, comisión) y la de externos.
+3. El total de externos, internos y general, y el resumen por beneficiario.
+4. Si algo no cuadra (un TT sin título o un externo sin beneficiario), dilo.
