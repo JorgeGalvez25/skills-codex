@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const claude = 'C:/Users/jorge/.claude/skills';
 const antigravity = 'C:/Users/jorge/.agents/skills';
 const destination = path.resolve(process.argv[2] || __dirname);
-const git = (repo, ...args) => execFileSync('git', ['-c', `safe.directory=${repo}`, '-C', repo, ...args], { encoding: 'utf8' }).trim();
+const git = (repo, ...args) => execFileSync('git', ['-c', `safe.directory=${repo}`, '-c', 'core.excludesFile=', '-C', repo, ...args], { encoding: 'utf8' }).trim();
 const tracked = repo => git(repo, 'ls-files').split('\n').filter(Boolean);
 const originalFiles = tracked(claude);
 const secondaryFiles = tracked(antigravity);
@@ -42,13 +42,14 @@ Paginar con \`cursor\` hasta cubrir el rango solicitado; comprobar timestamps y 
 
 Solo crear borradores cuando lo autorice Jorge y conservar las prohibiciones de envío de esta skill. Si ya existe un borrador, informar el conflicto y conservarlo; no borrarlo ni enviar el mensaje como alternativa.
 `;
-for (const name of skillNames) {
-  const source = originalFiles.includes(`${name}/SKILL.md`) ? claude : antigravity;
+const resourceNames = ['mtto-comun'];
+for (const name of [...skillNames, ...resourceNames]) {
+  const source = originalFiles.some(f => f.startsWith(`${name}/`)) ? claude : antigravity;
   const files = (source === claude ? originalFiles : secondaryFiles).filter(f => f.startsWith(`${name}/`));
   for (const file of files) {
     const input = fs.readFileSync(path.join(source, file));
     let output = input;
-    if (/\.(md|ps1|js|json|csv)$/.test(file)) {
+    if (/\.(md|ps1|js|cjs|py|json|csv)$/.test(file)) {
       const bom = input.subarray(0, 3).equals(Buffer.from([239, 187, 191]));
       let text = input.toString('utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
       const r = (a, b, required = false) => { text = replace(text, a, b, file, required); };
@@ -81,7 +82,10 @@ for (const name of skillNames) {
         r('con Edit', 'con `apply_patch`');
         r('autorizar en conectores de claude.ai o `/mcp`', 'autorizar la conexión de Slack en Codex');
         r('conectores de claude.ai o `/mcp`', 'conexión de Slack en Codex');
+        r('los conectores de claude.ai o con `/mcp`', 'la conexión de Slack en Codex');
         r('Cargar `slack_read_channel` con ToolSearch.', 'Descubrir `slack_read_channel` en las herramientas del conector de Slack.');
+        r('Usa `WebSearch` (cárgalo con ToolSearch si aparece como diferido)', 'Usa `web.run` con `search_query`');
+        r('subagentes `general-purpose` en paralelo', 'subagentes con `collaboration.spawn_agent` en paralelo, respetando los cupos disponibles');
         r('Lo hace Claude directamente', 'Lo hace Codex directamente');
         r('Usa la herramienta PowerShell con un timeout amplio (unos 300000 ms).', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
         r('Usa la herramienta PowerShell con un timeout amplio (unos 120000 ms).', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
@@ -90,6 +94,8 @@ for (const name of skillNames) {
         r('con `run_in_background: true`', 'con `exec_command`, recuperando el `session_id` y continuando con `write_stdin`');
         r('herramienta Bash', 'herramienta `exec_command` en PowerShell');
         r('```bash', '```powershell');
+        r(' > /dev/null', ' | Out-Null');
+        r('léelo con la herramienta Read.', 'léelo con las herramientas de PDF disponibles y verifica visualmente las páginas necesarias.');
         r(/^(node .+?) > "([^"\n]+)"$/gm, '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n$salidaJson = & $1\nif ($LASTEXITCODE -ne 0) { throw "Falló el script Node" }\n[IO.File]::WriteAllText("$2", ($salidaJson -join "`n"), [Text.UTF8Encoding]::new($false))');
         r('Lee `$MES\\externos.PDF` con la herramienta Read.', 'Lee `$MES\\externos.PDF` con las herramientas de PDF disponibles; extrae texto y verifica visualmente las páginas necesarias.');
         r('Abre tú con Read', 'Abre tú con `view_image`');
@@ -109,6 +115,13 @@ for (const name of skillNames) {
         if (file === 'mtto-standup/SKILL.md') {
           r('C:\\Users\\jorge\\.codex\\skills\\mtto-standup\\aclaraciones.json', 'C:\\Users\\jorge\\.claude\\skills\\mtto-standup\\aclaraciones.json', true);
           text += '\nClaude y Codex comparten el archivo de aclaraciones indicado arriba; leer y guardar siempre en esa ruta, no en una copia local de Codex. Sigue siendo obligatoria la aprobación de Jorge para agregar o retirar entradas. Si la ruta compartida queda fuera de los permisos de escritura de la sesión, solicitar el permiso de ejecución necesario; no guardar una copia alternativa ni ampliar permisos de forma permanente.\n';
+          r('node probar.js', 'node "C:/Users/jorge/.codex/skills/mtto-standup/pruebas/probar.js"');
+        }
+        if (file === 'mtto-comun/canal.md') {
+          r('node canal.js', 'node "C:/Users/jorge/.codex/skills/mtto-comun/canal.js"');
+          r('node …/mtto-standup/scripts/revisar.js', 'node "C:/Users/jorge/.codex/skills/mtto-standup/scripts/revisar.js"');
+          r('node …/mtto-rendimiento/scripts/datos.js', 'node "C:/Users/jorge/.codex/skills/mtto-rendimiento/scripts/datos.js"');
+          text += slack;
         }
         if (file === 'mtto-acuerdos/SKILL.md') text += '\nEl CSV versionado en references es la base inicial. La caché de trabajo se guarda en data/historial.csv, fuera de Git; las sincronizaciones conservan esa carpeta y no reemplazan el historial acumulado.\n';
         if (file === 'mtto-quincenal/SKILL.md') {

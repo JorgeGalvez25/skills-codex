@@ -28,7 +28,7 @@ foreach ($entry in $manifest.files) {
         $text = [IO.File]::ReadAllText($file)
         if ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) { $problems.Add("BOM Markdown: $($entry.file)") }
         if ($text.Contains("`r")) { $problems.Add("CR Markdown: $($entry.file)") }
-        if ($text -match '(?:con|herramienta)\s+`?(?:Edit|Read|Write)\b|`(?:Edit|Read|Write)`|subagent_type|`Agent`|run_in_background|AskUserQuestion|ToolSearch|allow_large|\.gemini[\\/]config[\\/]skills|\binvoke_subagent\b|model:\s*(sonnet|haiku|opus)') { $problems.Add("Referencia sin adaptar: $($entry.file)") }
+        if ($text -match '(?:con|herramienta)\s+`?(?:Edit|Read|Write)\b|`(?:Edit|Read|Write)`|subagent_type|`Agent`|run_in_background|AskUserQuestion|ToolSearch|WebSearch|allow_large|>\s*/dev/null|node\s+[a-zA-Z0-9_-]+\.js|\.gemini[\\/]config[\\/]skills|\binvoke_subagent\b|model:\s*(sonnet|haiku|opus)') { $problems.Add("Referencia sin adaptar: $($entry.file)") }
         if (($text.Replace('C:\Users\jorge\.claude\skills\mtto-standup\aclaraciones.json', '')) -match '\.claude[\\/]skills') { $problems.Add("Ruta de Claude sin adaptar: $($entry.file)") }
         if ($entry.file -match '/SKILL.md$') {
             if ($text -notmatch '(?s)\A---\n.*?\nname: [a-z0-9-]+\n' -and $text -notmatch '\A---\nname: [a-z0-9-]+\n') { $problems.Add("Nombre YAML: $($entry.file)") }

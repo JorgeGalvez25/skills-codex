@@ -12,14 +12,6 @@ argument-hint: "[dd/mm/aaaa (default: hoy)]"
 - Los subagentes se crean con `collaboration.spawn_agent`, se consultan con `collaboration.send_message` o `followup_task` y se esperan con `wait_agent`. Lanzar trabajos independientes antes de esperar y procesar por tandas si se alcanza el límite de agentes de la sesión. Para elegir modelo/esfuerzo por tarea usar `fork_turns: "none"` y proporcionar todo el contexto necesario. Usar un modelo económico disponible para búsqueda y lectura; mayor capacidad/esfuerzo para revisión o contexto complejo. Si no se puede elegir, usar el disponible.
 - Las preguntas de negocio o autorizaciones exigidas por esta skill siguen siendo obligatorias. Usar preguntas en el chat o `request_user_input_async` si está disponible y esperar la respuesta antes de ejecutar el paso que dependa de ella.
 
-### Slack en Codex
-
-Usar el conector de Slack disponible, descubierto por nombre/descripción de herramienta; los nombres cortos `slack_read_channel`, `slack_read_thread`, `slack_search_public_and_private`, `slack_list_channel_members` y `slack_send_message_draft` se refieren a las herramientas equivalentes del conector. No depender del helper externo de Antigravity ni copiar sus credenciales.
-
-Paginar con `cursor` hasta cubrir el rango solicitado; comprobar timestamps y fechas antes de leer. Si el rango o volumen es inesperado, detener la lectura y corregir o dividir la ventana sin omitir mensajes. Pedir `response_format: "detailed"` cuando se necesiten `ts`, hilos o texto completo. Leer los textos truncados y los hilos relevantes antes de transcribir. `slack_read_thread` recibe `message_ts` del padre, no `thread_ts` como parámetro de lectura. Si falla la autenticación o no hay conector, avisar y detenerse; no producir datos parciales como completos.
-
-Solo crear borradores cuando lo autorice Jorge y conservar las prohibiciones de envío de esta skill. Si ya existe un borrador, informar el conflicto y conservarlo; no borrarlo ni enviar el mensaje como alternativa.
-
 
 # Hoja quincenal para dirección (/mtto-quincenal [dd/mm/aaaa])
 
@@ -54,28 +46,28 @@ node "C:/Users/jorge/.codex/skills/mtto-quincenal/scripts/hoja.js" titulos "C:/U
 
 `leer` devuelve las hojas existentes y las filas de la última (`dev`, `caso`, `estatus`, `obs`, `fecha`; ubica las columnas por encabezado, así que en hojas sin Estatus viene vacío). `titulos` devuelve `{TT#####: {titulo, dev, estatus}}` de los cambios.
 
-## Paso 2 — Leer #mtto del periodo (subagente)
+## Paso 2 — Estado de #mtto en el periodo
 
-**No leas el canal tú.** Calcula el `oldest` y delega a un subagente (con `collaboration.spawn_agent`, modelo económico y esfuerzo bajo), lanzado
-**en el mismo mensaje** que los comandos del Paso 1 para que corran en paralelo. Pásale los puntos de abajo y pídele que escriba
-`<scratchpad>/estado_mtto.json` y responda solo con la ruta, el rango leído y cuántos standups por desarrollador:
+**No leas el canal tú.** Los standups salen de la caché compartida de #mtto:
+
+1. Actualiza la caché siguiendo `C:\Users\jorge\.codex\skills\mtto-comun\canal.md` (léelo), con `canal.js oldest` de la fecha de la última hoja.
+   Lanza el subagente lector **en el mismo mensaje** que los comandos del Paso 1, para que corran en paralelo.
+2. Genera el estado del periodo (desde la fecha de la última hoja hasta el día anterior a la fecha de la hoja nueva):
+   ```powershell
+   node "C:/Users/jorge/.codex/skills/mtto-comun/canal.js" estado <dd/mm/aaaa última hoja> <dd/mm/aaaa día anterior> > "<scratchpad>/estado_mtto.json"
+   ```
 
 ```json
-{ "rango": "28/09–12/10",
-  "devs": { "Saulo": { "ultimoStandup": "2026-10-12",
-    "tts": [ { "tt": "TT104919", "tipo": "C", "descripcion": "Monederos", "historial": [ ["2026-09-29", "Revisando"], ["2026-10-08", "Entregado, en espera de respuesta"] ], "enUltimo": true } ],
-    "sinTT": [ { "texto": "Pendiente de caso: piloto transmisor", "desde": "2026-10-01", "hasta": "2026-10-12" } ] } },
-  "eventos": [ "LDP TT106586 | CAMBIO | Petroservicios | 09/10/2026" ] }
+{ "rango": "28/09/2026–12/10/2026",
+  "devs": { "Saulo López": { "corto": "Saulo", "standups": 10, "ultimoStandup": "2026-10-12",
+    "tts": [ { "tt": "TT104919", "tipo": "C", "etapa": "entregado", "estatus": "Entregado, en espera de respuesta", "fecha": "2026-10-12", "enUltimo": true,
+               "historial": [ ["2026-09-29", "Revisando"], ["2026-10-08", "Entregado, en espera de respuesta"] ] } ],
+    "sinTT": [ { "texto": "Pendiente de caso: piloto transmisor", "desde": "2026-10-01", "hasta": "2026-10-12", "enUltimo": true } ] } },
+  "eventos": [ { "fecha": "2026-10-09", "autor": "Saulo Lopez", "linea": "LDP TT106586 | CAMBIO | Petroservicios | 09/10/2026" } ] }
 ```
 
-`historial` registra solo los **cambios** de estatus (texto tal cual), no cada día. Tú armas el estado vigente (Paso 3) a partir de este archivo.
-
-Instrucciones para el subagente:
-- Canal **#mtto**, ID `C02CGD1D9NX`. `slack_read_channel` con `limit: 100`, `response_format: "concise"` y `oldest` = timestamp Unix de la fecha de la última hoja a las 00:00 MST (UTC-7; calcúlalo con `node -e`). Pagina si hay `cursor`.
-- Si el conector no está autorizado, avisa (conexión de Slack en Codex) y detente.
-- Formato de los standups: secciones **standby** y **seguimiento** con `TT#####: estatus`. Los anteriores al 08/10/2026 traen "Ayer"/"Viernes" + "Hoy": usa solo "Hoy".
-  Saulo marca el tipo como `- C -` (cambio) / `- F -` (fallo); los demás escriben "Cambio"/"Fallo". Eventos aparte: `LDP`/`LIBERADO`, `REABIERTO`, `ORIGEN`; `CANCELADO TT##### | …` dentro del standup.
-- Equipo: Saulo López, Miguel Armenta, Martín Reyes, Susana Gámez (los mensajes de Jorge son avisos, no standups).
+`historial` registra solo los **cambios** de estatus, no cada día; `tipo` es `C` (cambio o mejora), `F` (fallo) o `AP` (apoyo a soporte); `corto` es el nombre que va en `dev` de la spec.
+Las etapas y los códigos se explican en `C:\Users\jorge\.codex\skills\mtto-comun\vocabulario.md`. Tú armas el estado vigente (Paso 3) a partir de este archivo.
 
 ## Paso 3 — Armar el estado vigente
 
