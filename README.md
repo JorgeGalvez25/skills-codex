@@ -1,6 +1,6 @@
 # Skills personales de Codex
 
-Adaptación de las 17 skills versionadas de Claude, autor original, siguiendo los criterios de `C:\Users\jorge\Dropbox\Sync-Skills.ps1` y `GEMINI.md` de Antigravity. Incluye `actualizar-backlog` y los recursos compartidos de `mtto-comun`, que no es una skill independiente. Los archivos originales y los de Antigravity permanecen intactos.
+Adaptación de las 17 skills versionadas de Claude, autor original, siguiendo los criterios de `C:\Users\jorge\Dropbox\Sync-Skills.ps1` y `GEMINI.md` de Antigravity. Incluye `vtiger` y los recursos compartidos de `mtto-comun`, que no es una skill independiente. Se excluyen `actualizar-backlog`, `descomprimir-descargas` y Better Claude según `AGENTS.md`. Los archivos originales y los de Antigravity permanecen intactos.
 
 `sources.json` registra los commits consultados y las huellas SHA-256 de cada archivo original y adaptado. Se usa el contenido de trabajo de los archivos seguidos por Git; no se importan archivos no seguidos, dependencias, credenciales ni aclaraciones personales. Claude tiene prioridad como origen; una skill exclusiva de Antigravity se importa solo si está versionada.
 

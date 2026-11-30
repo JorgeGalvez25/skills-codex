@@ -10,7 +10,8 @@ const git = (repo, ...args) => execFileSync('git', ['-c', `safe.directory=${repo
 const tracked = repo => git(repo, 'ls-files').split('\n').filter(Boolean);
 const originalFiles = tracked(claude);
 const secondaryFiles = tracked(antigravity);
-const skillNames = [...new Set([...originalFiles, ...secondaryFiles].filter(f => /^[^/]+\/SKILL.md$/.test(f)).map(f => f.split('/')[0]))].sort();
+const excludedSkills = new Set(['actualizar-backlog', 'descomprimir-descargas']);
+const skillNames = [...new Set([...originalFiles, ...secondaryFiles].filter(f => /^[^/]+\/SKILL.md$/.test(f)).map(f => f.split('/')[0]))].filter(name => !excludedSkills.has(name)).sort();
 const previousManifest = fs.existsSync(path.join(destination, 'sources.json')) ? JSON.parse(fs.readFileSync(path.join(destination, 'sources.json'), 'utf8')) : null;
 const entries = [];
 const changes = [];
@@ -56,6 +57,8 @@ for (const name of [...skillNames, ...resourceNames]) {
       r('C:\\Users\\jorge\\.claude\\skills', 'C:\\Users\\jorge\\.codex\\skills');
       r('C:/Users/jorge/.claude/skills', 'C:/Users/jorge/.codex/skills');
       r('$env:USERPROFILE\\.claude\\skills', 'C:\\Users\\jorge\\.codex\\skills');
+      r('%USERPROFILE%\\.claude\\skills', 'C:\\Users\\jorge\\.codex\\skills');
+      r('$USERPROFILE/.claude/skills', 'C:/Users/jorge/.codex/skills');
       r('C:\\Users\\jorge\\.gemini\\config\\skills', 'C:\\Users\\jorge\\.codex\\skills');
       r('C:/Users/jorge/.gemini/config/skills', 'C:/Users/jorge/.codex/skills');
       if (file.endsWith('.md')) {
@@ -90,10 +93,12 @@ for (const name of [...skillNames, ...resourceNames]) {
         r('Usa la herramienta PowerShell con un timeout amplio (unos 300000 ms).', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
         r('Usa la herramienta PowerShell con un timeout amplio (unos 120000 ms).', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
         r('Usa la herramienta PowerShell con un timeout de unos 120000 ms.', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
+        r('Usa la herramienta PowerShell con un timeout de unos 180000 ms.', 'Usa `exec_command` en PowerShell y continúa con `write_stdin` si devuelve `session_id`.');
         r('con la herramienta PowerShell, en primer plano y con `timeout` de 600000', 'con `exec_command` en PowerShell, esperando a que termine con `write_stdin` si devuelve `session_id`');
         r('con `run_in_background: true`', 'con `exec_command`, recuperando el `session_id` y continuando con `write_stdin`');
         r('herramienta Bash', 'herramienta `exec_command` en PowerShell');
         r('```bash', '```powershell');
+        r('cd "C:/Users/jorge/Dropbox/Proyectos/MelissaVirtual/MelissaVirtualAPI" && dotnet build -v q && ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build --no-launch-profile --urls http://localhost:5240', 'dotnet build "C:/Users/jorge/Dropbox/Proyectos/MelissaVirtual/MelissaVirtualAPI" -v q\nif ($LASTEXITCODE -ne 0) { throw "Falló la compilación de MelissaVirtualAPI" }\n$env:ASPNETCORE_ENVIRONMENT = "Development"\ndotnet run --project "C:/Users/jorge/Dropbox/Proyectos/MelissaVirtual/MelissaVirtualAPI" --no-build --no-launch-profile --urls http://localhost:5240');
         r(' > /dev/null', ' | Out-Null');
         r('léelo con la herramienta Read.', 'léelo con las herramientas de PDF disponibles y verifica visualmente las páginas necesarias.');
         r(/^(node .+?) > "([^"\n]+)"$/gm, '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n$salidaJson = & $1\nif ($LASTEXITCODE -ne 0) { throw "Falló el script Node" }\n[IO.File]::WriteAllText("$2", ($salidaJson -join "`n"), [Text.UTF8Encoding]::new($false))');
@@ -106,6 +111,7 @@ for (const name of [...skillNames, ...resourceNames]) {
         r('con Write:', 'con `apply_patch` o escritura UTF-8:');
         r('con Write (', 'con `apply_patch` o escritura UTF-8 (');
         r('La ruta de la imagen es la que aparece en `[Image: source: ...]` del mensaje.', 'Usa la ruta real del archivo adjunto que proporcione Codex. Si la imagen solo está visible en el chat y no hay archivo accesible para `-Imagen`, pide al usuario que la guarde en Dropbox e indique su ruta; no inventes una ruta.');
+        r('`-Imagen` es la ruta que aparece en `[Image: source: ...]` del mensaje; sin captura, no lo pases.', '`-Imagen` recibe la ruta real de la captura si Codex proporciona un archivo accesible. Si la captura solo está visible en el chat, omite el parámetro para generar la imagen desde VTiger; si VTiger falla y necesitas esa captura, pide que la guarde en Dropbox e indique la ruta. Sin captura, no lo pases.');
         r('La herramienta Write guarda sin BOM;', 'La escritura de texto puede guardar sin BOM;');
         r('- Opción recomendada: cerrar Claude Code, abrir **Terminal (Administrador)** con `Win + X` y ejecutar `claude --continue`.', '- Opción recomendada: solicitar elevación mediante los permisos de ejecución de Codex si están disponibles; si no permiten una consola elevada, abrir **Terminal (Administrador)** con `Win + X` y ejecutar allí los scripts indicados.');
         r('vuelva a abrir Claude Code sin ellos', 'continúe trabajando en Codex sin elevación');

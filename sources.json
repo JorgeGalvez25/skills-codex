@@ -1,8 +1,7 @@
 {
-  "claudeCommit": "7921565e83ed97ad9e56414d4456f4f0cdb39c9d",
+  "claudeCommit": "02b7d84b9bc908df86cc1e0e93c7d4748b48fbe6",
   "antigravityCommit": "d6d3bc40ded13f77435c0ae42bea5ff0f6c4c03a",
   "skills": [
-    "actualizar-backlog",
     "comisiones-colaboradores",
     "comisiones-correos",
     "comisiones-final",
@@ -18,32 +17,15 @@
     "mtto-standup",
     "rcalidad",
     "rfallos",
-    "rpdf"
+    "rpdf",
+    "vtiger"
   ],
   "files": [
     {
-      "file": "actualizar-backlog/SKILL.md",
-      "source": "claude",
-      "originalSha256": "0c873f7f66c3d51f774a0c9ef21a77f236e5ecffd033d15baf897e211c08b2de",
-      "adaptedSha256": "46bfb38e5bf1a5bc12e17229a98b8c6d9e4c7709210eda2e067ac13e05c8cfea"
-    },
-    {
-      "file": "actualizar-backlog/references/esquema-y-criterios.md",
-      "source": "claude",
-      "originalSha256": "0ee0dcc90f074877ef2682950b9ce08c31dba0281da338da5c67dcd4c66110a3",
-      "adaptedSha256": "2f22b5c3493e7181a11a9d0416e99e825992b316f9317ae7f8650776214bb477"
-    },
-    {
-      "file": "actualizar-backlog/scripts/sync_backlog.py",
-      "source": "claude",
-      "originalSha256": "467ff8e21ae44c5d13d45fbf5d09b274fb616f2b9782e730c2469ba4b7790a97",
-      "adaptedSha256": "e0889e6b84b71a10639eb99942dc34413d2110a8ab2ea6d0fafb7283c3dc1cb9"
-    },
-    {
       "file": "comisiones-colaboradores/SKILL.md",
       "source": "claude",
-      "originalSha256": "9dae3831e8baaa9a8a34c6c53004f174ab5aa218e5be90a9e82c0f8daaafad3c",
-      "adaptedSha256": "cc41799514b90d171d914988397b24a7e6a8c81854940cce3cd9a04315c6e31d"
+      "originalSha256": "1c42f782b0b43d010935510888e843ca61acf163872ea20774e28117a3f57170",
+      "adaptedSha256": "3e60e8886a873f354b199675d852f831455dd86b312f4b0b1f3357653738d9be"
     },
     {
       "file": "comisiones-colaboradores/plantillas/Beneficiario.xlsx",
@@ -60,8 +42,8 @@
     {
       "file": "comisiones-colaboradores/scripts/correos.ps1",
       "source": "claude",
-      "originalSha256": "5bb853d2f898e8cad87c6158b30175363fb59ebdbf5e865ca55d39f5f2b2cfd7",
-      "adaptedSha256": "5bb853d2f898e8cad87c6158b30175363fb59ebdbf5e865ca55d39f5f2b2cfd7"
+      "originalSha256": "c4d2572e867812838884e92fdd40d054bd91b17af3beb8b54d5326c2dd3b998f",
+      "adaptedSha256": "c4d2572e867812838884e92fdd40d054bd91b17af3beb8b54d5326c2dd3b998f"
     },
     {
       "file": "comisiones-correos/SKILL.md",
@@ -84,14 +66,20 @@
     {
       "file": "comisiones-final/SKILL.md",
       "source": "claude",
-      "originalSha256": "8825496e49c76f73cc5458ae7c453aa8349dfcf9fe03cbc0c8cfc250ed6731f9",
-      "adaptedSha256": "8c9f1bcdee21f46b0e0acc98b898d776f5d34a46a2f1ed04ca416001465a6dc4"
+      "originalSha256": "73c30ebfcf0cc0b579ba269757a46f31140c1a9db836236491ac42ae3ba51458",
+      "adaptedSha256": "998e843af107c9c458640c87e0837417d5a9ae38a19511b584ced8c4fed212bd"
     },
     {
       "file": "comisiones-final/scripts/concentrado.ps1",
       "source": "claude",
       "originalSha256": "1259bcd523ddf8f2385c86a31daa08dbf06f2217dc08fc995737892e3d12d314",
       "adaptedSha256": "0915607b0f2fc26148031cca631a5dec908f6f381b6dc772a005c8419e843750"
+    },
+    {
+      "file": "comisiones-final/scripts/correo.ps1",
+      "source": "claude",
+      "originalSha256": "aab82041cf7cf6d4fb01ca3be55093c212c4826888dd72879715486efe970a6a",
+      "adaptedSha256": "aab82041cf7cf6d4fb01ca3be55093c212c4826888dd72879715486efe970a6a"
     },
     {
       "file": "comisiones-internos/SKILL.md",
@@ -192,20 +180,20 @@
     {
       "file": "mtto-aca/SKILL.md",
       "source": "claude",
-      "originalSha256": "b4a8a43fae2c1396d361810dda1f01ed24e61c3ac26b30f346618f6be6c042bd",
-      "adaptedSha256": "9a17cb65672dd2cf60b2247ab3abe0b9ae0707779db45f8d45ac1fb9cb16004e"
+      "originalSha256": "c6130a0cf522826187a2d45c1f58d29a124ad5414a10bf68ee35800e7f60e30c",
+      "adaptedSha256": "2e534bd118d6cceabcf0f7e7f2fb0672fd8f3be6ab6f589221569052baa3288b"
     },
     {
       "file": "mtto-aca/scripts/aca.ps1",
       "source": "claude",
-      "originalSha256": "30b95a1b6b795eb43301b5ae965a4b3e7cda900bac1f497c926f70e9cc3951fa",
-      "adaptedSha256": "4c43140d437b62c93080924b1888f056279a8df864e9869d9207e6a2097b90cb"
+      "originalSha256": "0a9b7da97b3f17e960d04e3921a9058fd7eb56da8329a27968b859077131878d",
+      "adaptedSha256": "0a9b7da97b3f17e960d04e3921a9058fd7eb56da8329a27968b859077131878d"
     },
     {
       "file": "mtto-acuerdos/SKILL.md",
       "source": "claude",
-      "originalSha256": "d56c28cd99e0e04ce29c7c6f38388bed166505190425ca823a6d2af982ffabbf",
-      "adaptedSha256": "7dc492d41fde4c53f9b541a7cc80db794c067ea11f0e13783a52f0af42ae908c"
+      "originalSha256": "8c2ea9391e9817e23e9aa98288eb2f412936cb2411ea129ff21c90eba3cd3d9c",
+      "adaptedSha256": "9991aa5dab507d46ae7543f43459c4ef3bf82b9b7d3eabc330ca70244cf482d3"
     },
     {
       "file": "mtto-acuerdos/references/ejemplo-4.3.12.0.json",
@@ -250,10 +238,16 @@
       "adaptedSha256": "dfc83aca7681d491a40b6aeaeabd1d70c65e073489f54285c99c1aa000901b6f"
     },
     {
+      "file": "mtto-acuerdos/scripts/soporte.js",
+      "source": "claude",
+      "originalSha256": "a9e7ac4997c11367bac50bb3ba6c6a2df699da709801a10953e4413599ce4ccb",
+      "adaptedSha256": "a9e7ac4997c11367bac50bb3ba6c6a2df699da709801a10953e4413599ce4ccb"
+    },
+    {
       "file": "mtto-docu/SKILL.md",
       "source": "claude",
-      "originalSha256": "388c6fffea60da6c6a8223454efc222fc04343558405738e5bcdb53d00aec46d",
-      "adaptedSha256": "2ccf4a3264bfd3e176ae9245450b52b8ab4abf3c9a1c6d9090bc300232d895e8"
+      "originalSha256": "71b3323dbeccf4d149465be98d6594f8d8607aa23f11fb1e1a8e30d5ed722035",
+      "adaptedSha256": "165a4afb461e5182a77350cf5937cf423365b5a46c4d33220e903199329256e8"
     },
     {
       "file": "mtto-docu/plantillas/Plantilla-RevisionInterna.md",
@@ -318,14 +312,14 @@
     {
       "file": "mtto-fechas/SKILL.md",
       "source": "claude",
-      "originalSha256": "d140324501eb25da69a0375c08102a77562aa377d19e955453c2d4ead0b59488",
-      "adaptedSha256": "b3457ce48cfde9d876b81657db641b1c85248bb828bd9ac3a7ac933d20bb9ffd"
+      "originalSha256": "d07153c27461beb344300f6a86928e10fc80891c5dc51002efb640dca2c24116",
+      "adaptedSha256": "f7d8937859ed5c1be97bea7a3fb7d0494ee27576917eb6ccb9f7e069ea1d8ec8"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
       "source": "claude",
-      "originalSha256": "11face239a64dfad3c3103c600149ec7139a1dfb6d25e423a2344c571543f0c7",
-      "adaptedSha256": "3f53d92a0f58db1bac71ef8d5be64a7326bf31408276a51cb1fb035e89e31dff"
+      "originalSha256": "00bec078ff03839f06d3ec27f72176b4a6036404ec876bf9e9409bf68698e9a5",
+      "adaptedSha256": "6176a788188b36ad0cb108f35e8ebde3d310b41bc65c519f30db4297da578a0f"
     },
     {
       "file": "mtto-quincenal/scripts/hoja.js",
@@ -348,8 +342,8 @@
     {
       "file": "mtto-rendimiento/SKILL.md",
       "source": "claude",
-      "originalSha256": "a1a555fa7c9789315a3fec3312f6ae767cd791afa7a6f94802447393d50a5067",
-      "adaptedSha256": "72d0d10b303ecfb76710123b5e1965e396ceace1fe71f82c9b7ea77737f0b824"
+      "originalSha256": "c731ae2773f5d3cedeb60808338b65a0f1676bca7153b049373bbefe126ea8f5",
+      "adaptedSha256": "cd49907a771bf6262b1c4e171f66f4829629b72b9e406c9c8ecbf64136c16e1e"
     },
     {
       "file": "mtto-rendimiento/scripts/comun.js",
@@ -360,8 +354,8 @@
     {
       "file": "mtto-rendimiento/scripts/datos.js",
       "source": "claude",
-      "originalSha256": "54589f40be1e32840ef3cee09d6f7726c7881d8d42096341b19c344ad798d4d8",
-      "adaptedSha256": "961339db4da7aa518dfde821f857280916be9df156856863062213c94d2d22d7"
+      "originalSha256": "cbb89dded38048ba49ed33a1aab64670741454f2933f59e89053254febed6c97",
+      "adaptedSha256": "b5e5d991f6f95c0c2c015c3ab159c1f012a7e287f29539f34f54d261ab615624"
     },
     {
       "file": "mtto-rendimiento/scripts/generar.js",
@@ -384,8 +378,8 @@
     {
       "file": "mtto-revpr/SKILL.md",
       "source": "claude",
-      "originalSha256": "88c087ab03593548f947670f9f75cb5b65bcf0c265ed86aec6dd82ac6fa86eb1",
-      "adaptedSha256": "1c20bd0b80892724b74c69768c7b5b6c0f0f65b5ad1f20bae5a71317ab92089c"
+      "originalSha256": "a70d25a2e1b50c193cb63a3e07c562fb5fb713ebcc4e8d3ab28afd950fa4567b",
+      "adaptedSha256": "b899c7005468e3c8f6fd64ba37bc479b5a041f2fa02853ca78ebda79440ec2e6"
     },
     {
       "file": "mtto-revpr/references/indice.md",
@@ -396,8 +390,8 @@
     {
       "file": "mtto-revpr/references/revisor.md",
       "source": "claude",
-      "originalSha256": "ba366f42f4329f78bf70e2777ffbbe4cee758b2b6dc5a153b2b06f9ffee50076",
-      "adaptedSha256": "05e62088e86f3e8a8960f4198ba19ad7e17ad172f6d8ef684f4d26d78aee42b1"
+      "originalSha256": "b4abb7bcdff12ef5cc90167f0ef88e79914227fbb4bb72b5c464232e0cbbb998",
+      "adaptedSha256": "83f99f3fd72fe693bd01f3adf1ff5cb02e663fb318bfc5ec35033cfc46b73955"
     },
     {
       "file": "mtto-revpr/references/seguimiento.md",
@@ -438,8 +432,8 @@
     {
       "file": "mtto-standup/SKILL.md",
       "source": "claude",
-      "originalSha256": "313f14561b9b1583f3690e7c0668b1fe4cb52633c2c0993aa5e7c8af2292c7a4",
-      "adaptedSha256": "a26bb6be5bf6c8e9ed9a440f11824c0d331cca8b771ebc78b499e6dd239dc20a"
+      "originalSha256": "d048d8832c1614eeb8ad28ef35ce405ac7e65846d80f5bf87e9b047dca7a11d1",
+      "adaptedSha256": "3f9ff62f9451da3b0a71ca2db183b1264b217b9e7e2dfa2a81c7c5905336e65f"
     },
     {
       "file": "mtto-standup/pruebas/aclaraciones.json",
@@ -448,136 +442,166 @@
       "adaptedSha256": "d268f049af38a7e35a86baad8ac6d86bbfd7a0d3e3783406cd3d7caf1fdc2be1"
     },
     {
+      "file": "mtto-standup/pruebas/correos.json",
+      "source": "claude",
+      "originalSha256": "abf16637f58de16896d3df3b8115ed051c17c7c2f2e58ef97d440e00665b040a",
+      "adaptedSha256": "abf16637f58de16896d3df3b8115ed051c17c7c2f2e58ef97d440e00665b040a"
+    },
+    {
       "file": "mtto-standup/pruebas/esperado/2026-10-05.json",
       "source": "claude",
-      "originalSha256": "0b575b5c77cd0c0dc252bf1a13abdb94f9b3cac85d669160afe92e350ddac079",
-      "adaptedSha256": "803dfc0e803d65f80b9c7c41e0b0bf50beb44a07696572a072d537796d4abcc2"
+      "originalSha256": "cd0c17c0d424f6fcbab684391c54b2a06e3526a403a8ea22006797699f4c38f1",
+      "adaptedSha256": "cd0c17c0d424f6fcbab684391c54b2a06e3526a403a8ea22006797699f4c38f1"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-06.json",
       "source": "claude",
-      "originalSha256": "07f4fdbd35ff0f2e7e43eb928db36f2493831cc63ef786ebf303f653c5fb8eb1",
-      "adaptedSha256": "83f7948efca077bfa72317aef836639208c56161af28f0adefdffeb309cd18e6"
+      "originalSha256": "77abc43abad7ac71eb135c096adc7d691c8c259127c549faccef800e85cc487f",
+      "adaptedSha256": "77abc43abad7ac71eb135c096adc7d691c8c259127c549faccef800e85cc487f"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-07.json",
       "source": "claude",
-      "originalSha256": "fa688cbac711c9b7ae172580d4799480e47af18bfe62271255bececc8d352f57",
-      "adaptedSha256": "211cc038711fc2175d307676c1b7de6c719a08566bc58bb9e0f7f68c8352acfd"
+      "originalSha256": "9e3199a7d58ad28a2f195b233a237a8c80bb2279dc54bef40b8a11694a3d1b32",
+      "adaptedSha256": "9e3199a7d58ad28a2f195b233a237a8c80bb2279dc54bef40b8a11694a3d1b32"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-08.json",
       "source": "claude",
-      "originalSha256": "1663120d165b47bcb9926599a0fe07f00a4cbd1fc43d72c75fd24a2ccbdaa6a6",
-      "adaptedSha256": "683c4391f0562a7c91c9903926e61cec4c9d07e3d11a7cf698f5a1c8903989af"
+      "originalSha256": "07d4b71ee84538a4c1ed3160a0b4dd21f957fc38f6d2ec7764ddb54c3090a344",
+      "adaptedSha256": "07d4b71ee84538a4c1ed3160a0b4dd21f957fc38f6d2ec7764ddb54c3090a344"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-09.json",
       "source": "claude",
-      "originalSha256": "ea93e35b48f5eb0ed971e6929ffcb241627f7b1a100ccd79e97138b7d7bf92cd",
-      "adaptedSha256": "18c9ea88ecd4f602630f8d6b350d3c637c55d12c7f256bb2faa1c41c7fa67ff2"
+      "originalSha256": "d893592671357793df0d66a42b75c58ce0601864707124be7d161e06cc4eeb52",
+      "adaptedSha256": "d893592671357793df0d66a42b75c58ce0601864707124be7d161e06cc4eeb52"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-12.json",
       "source": "claude",
-      "originalSha256": "3e90e67d87204198b893642fe50c694cf2508afcea6fb05fe135b18477517853",
-      "adaptedSha256": "f45fee94173d053076ef48a03bb4c1918b7c1d046900d9ac8571c8feff9b0e87"
+      "originalSha256": "3b8bde614a1d2bd50d84fcff9977a85b82b01577a2212e85abaace07e8517ce0",
+      "adaptedSha256": "3b8bde614a1d2bd50d84fcff9977a85b82b01577a2212e85abaace07e8517ce0"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-13.json",
       "source": "claude",
-      "originalSha256": "1d3cd9e14e5c51cfcc86f053ca5ae07fc5be25a4695a555f2b307a6525c2deb7",
-      "adaptedSha256": "a3df25def05dcd4827733891c899d10115cdf778d024d41a06f35718dcf37299"
+      "originalSha256": "147f5fefd2c3ed453a1123c0f6d545d52d14e8a4e500fe4aaaefb89862f613fe",
+      "adaptedSha256": "147f5fefd2c3ed453a1123c0f6d545d52d14e8a4e500fe4aaaefb89862f613fe"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-14.json",
       "source": "claude",
-      "originalSha256": "824be8acf38dea0fd4455ccc085c22dabd7817edf8223e1d5f64f9fa656e209f",
-      "adaptedSha256": "0eb5676ff3a015dc65da622caf21655f402bb7f6d5e5585f9ad712e9461a7f5e"
+      "originalSha256": "8c80f8c491eece713db57d059325b18d1365722378f697934ad20679e443fa2b",
+      "adaptedSha256": "8c80f8c491eece713db57d059325b18d1365722378f697934ad20679e443fa2b"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-15.json",
       "source": "claude",
-      "originalSha256": "8afc36b35eddd1ef9802a4ca320d96cf900371a5beceabd58db9751ca857444d",
-      "adaptedSha256": "d76ada31f9007f60176f73f179c994cb895361f92846380d86a890ed31a8cf5b"
+      "originalSha256": "6f396a0c1d368c83add505bb90dbdf913b71edc4fa0698d39a5a0a117f548db6",
+      "adaptedSha256": "6f396a0c1d368c83add505bb90dbdf913b71edc4fa0698d39a5a0a117f548db6"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-16.json",
       "source": "claude",
-      "originalSha256": "33014d9da1d6d7ff3f0d07d7105291a8d694e25a8397ce51a858be26158008c5",
-      "adaptedSha256": "2645df360d4506cf9e3ece128f95226db671a3e40d704498f084fafdcaa41738"
+      "originalSha256": "90810bfc6045fcff4b8499524f43fa4b4dfd3a0c750f2eaa3a70e213ad44f53a",
+      "adaptedSha256": "90810bfc6045fcff4b8499524f43fa4b4dfd3a0c750f2eaa3a70e213ad44f53a"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-19.json",
       "source": "claude",
-      "originalSha256": "7e7db96979ed0b6260eef184461ea81fafbe858794de08c00af45f9020b2c084",
-      "adaptedSha256": "b7b3608186308cf0f748c4c72297e1e261a3e5171ed6462f10488df7ab386dab"
+      "originalSha256": "e1077e322775f4c1b29f5fae033e2ce520f93972ebefcf83c85bb467f3904e36",
+      "adaptedSha256": "e1077e322775f4c1b29f5fae033e2ce520f93972ebefcf83c85bb467f3904e36"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-20.json",
       "source": "claude",
-      "originalSha256": "414a6d4ea87b4a2d8d302ff8b85524cb22dd202a44d2b900d6f564b4db247eeb",
-      "adaptedSha256": "20c40bf56ffd8182cb3b02eba866505a445dadae5217e559a4fe26505170c656"
+      "originalSha256": "008faaf7b726e581e3a3a71f55506be05bd7f0b698b567c1024211b9adfd1603",
+      "adaptedSha256": "008faaf7b726e581e3a3a71f55506be05bd7f0b698b567c1024211b9adfd1603"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-21.json",
       "source": "claude",
-      "originalSha256": "0b11914f4a8efd24a6f7f568299fa8de96c803b432bfceba3d8b1dff538e907e",
-      "adaptedSha256": "d9d5f473f643ad3a7e5ecaf9923a17ce267fb81fd5b2cf493392e24911fe5c4e"
+      "originalSha256": "f7db458c00d1cdfcc2903d18a045c5b7699867eef43ddc70e4ccc32ea7545235",
+      "adaptedSha256": "f7db458c00d1cdfcc2903d18a045c5b7699867eef43ddc70e4ccc32ea7545235"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-22.json",
       "source": "claude",
-      "originalSha256": "c2b24b6f9b7376061dc3d91ac763c93cc9bbb48cf3976e0a471a2afed6225393",
-      "adaptedSha256": "93c7d39d27777c0d11aa58bbc44b0986af42eae2b40b8315c5a015055939c098"
+      "originalSha256": "bc6a79887b315fc1b68d0f2942ddb987f5101ed10d31fd3523292bf13970de28",
+      "adaptedSha256": "bc6a79887b315fc1b68d0f2942ddb987f5101ed10d31fd3523292bf13970de28"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-23.json",
       "source": "claude",
-      "originalSha256": "23905661ad0a0f68ff068eb26355cd85c2c0fc61de8a54378afa91bee30898b8",
-      "adaptedSha256": "83aa575a2467b9310b5c448fc0566670fb7c36d1e773d180b7427270874ce05e"
+      "originalSha256": "6a547c674dfef18d6552b30b679d7fae300cfcd42f4bccd60b9a2a510becdd75",
+      "adaptedSha256": "6a547c674dfef18d6552b30b679d7fae300cfcd42f4bccd60b9a2a510becdd75"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-26.json",
       "source": "claude",
-      "originalSha256": "c9a90bc3e6c5a67e9f10e94ba0d600662ce598c9e6204c2a91d10ad1a7563cde",
-      "adaptedSha256": "a8c3c556d84c01bcac1308b45e7e5a27e347c5a1a2017ad44a564b5a8cb11753"
+      "originalSha256": "e7687211ce7894ccc62fe3da86cb7f5938cfb4d69fe88db742b72571d34a8e18",
+      "adaptedSha256": "e7687211ce7894ccc62fe3da86cb7f5938cfb4d69fe88db742b72571d34a8e18"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-27.json",
       "source": "claude",
-      "originalSha256": "ec7ac1dc56865cf0f753fa70f55dc8e4277ca6250bd0fae73e7c28f2a019fe2c",
-      "adaptedSha256": "8bdf7c1da241b8b85f21edcd796f6b8c9113bca25d28782385bab735bae10575"
+      "originalSha256": "0a4e203ba3b00f4c87716cafa3d0e7198e3cdc1f80f245d9529558dfbc2bf0a7",
+      "adaptedSha256": "0a4e203ba3b00f4c87716cafa3d0e7198e3cdc1f80f245d9529558dfbc2bf0a7"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-28.json",
       "source": "claude",
-      "originalSha256": "1e9f66d2ba776e76ad3e0abee0b2db0feabdec4dae63e9b7cdd0cb7983876553",
-      "adaptedSha256": "cb29c424494148d9ec27edc5a60d927f80aab6e5219bf9b659a72b3f484974b8"
+      "originalSha256": "82d6336a4ff9f113dd5c51a40c2eb10b019769df89e9c76a46f3a2e672e7c000",
+      "adaptedSha256": "82d6336a4ff9f113dd5c51a40c2eb10b019769df89e9c76a46f3a2e672e7c000"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-29.json",
       "source": "claude",
-      "originalSha256": "d402e12bc320bc74e38f4d451246eb4ebbcd7d240903f7d8232ef071e852ac63",
-      "adaptedSha256": "db29a608928115fe27e931470b48b30cd788fb5b2086ad1cb13c0e7222c99216"
+      "originalSha256": "3f4a2940d4b4bd1479ef419ba36c4a7314941ce3835f503a2d4df3b8bb9d757a",
+      "adaptedSha256": "3f4a2940d4b4bd1479ef419ba36c4a7314941ce3835f503a2d4df3b8bb9d757a"
     },
     {
       "file": "mtto-standup/pruebas/esperado/2026-10-30.json",
       "source": "claude",
-      "originalSha256": "ab796bb72631b5850de4f18338ebfeb7e277ebd35ab3c357e27e8bd6bf5f3852",
-      "adaptedSha256": "f6df2fa373dd0dcf5ac331ed987f48758afc0832acd3e0a3d3a5fa9576e16590"
+      "originalSha256": "884526eafb658fced4775731ca4cc478261133cc9f22057ce6ead745678e6608",
+      "adaptedSha256": "884526eafb658fced4775731ca4cc478261133cc9f22057ce6ead745678e6608"
+    },
+    {
+      "file": "mtto-standup/pruebas/esperado/2026-11-02.json",
+      "source": "claude",
+      "originalSha256": "fc26f824133e2145dca73bbed85f3c0cb3547beb47dab22fe71ca8a66653e1f6",
+      "adaptedSha256": "fc26f824133e2145dca73bbed85f3c0cb3547beb47dab22fe71ca8a66653e1f6"
+    },
+    {
+      "file": "mtto-standup/pruebas/esperado/2026-11-03.json",
+      "source": "claude",
+      "originalSha256": "a3b8da457e9c6dfbab5da41fb5514bc8c42783f7d913cc4810112982f751065c",
+      "adaptedSha256": "a3b8da457e9c6dfbab5da41fb5514bc8c42783f7d913cc4810112982f751065c"
+    },
+    {
+      "file": "mtto-standup/pruebas/esperado/2026-11-04.json",
+      "source": "claude",
+      "originalSha256": "e0dbfbcce0e38e962a9dac23998b3d1ad932e57f3e0a708eb9638580f308998b",
+      "adaptedSha256": "e0dbfbcce0e38e962a9dac23998b3d1ad932e57f3e0a708eb9638580f308998b"
+    },
+    {
+      "file": "mtto-standup/pruebas/esperado/2026-11-05.json",
+      "source": "claude",
+      "originalSha256": "d7a637326bf667e16910dc58703699cb8b6a05408e7e6c278a118e7f107622fd",
+      "adaptedSha256": "d7a637326bf667e16910dc58703699cb8b6a05408e7e6c278a118e7f107622fd"
     },
     {
       "file": "mtto-standup/pruebas/probar.js",
       "source": "claude",
-      "originalSha256": "ee2d3f05ff75907e44ffc168ed9280786d88e8b15f92f5e6e8c5a0d82b88d560",
-      "adaptedSha256": "8405c6513cd77fa1263cf47962436cf85f99084c70485db5de171d9ca136bbcf"
+      "originalSha256": "005a036eb398e5153b4695d17458fd47100b5e353cc7a7a63b8ce395edfa2ca2",
+      "adaptedSha256": "5679b0fb68c5ef7615ac053428e083670e9bd43a3894e781aa4fb5e835c2f378"
     },
     {
       "file": "mtto-standup/pruebas/standups.json",
       "source": "claude",
-      "originalSha256": "5324b77e944cfda5930689c05c51a165bb68d74a3ded2945f227840c98b9748e",
-      "adaptedSha256": "ac3dc8cf0b23a357ddf26b3403939caca1482959732ad7fbb25a865f91b29be5"
+      "originalSha256": "d239efce77e7fd34b3bcced53c150389fe43ad9561c3878170ac865c2e75d318",
+      "adaptedSha256": "d239efce77e7fd34b3bcced53c150389fe43ad9561c3878170ac865c2e75d318"
     },
     {
       "file": "mtto-standup/references/aclaraciones.md",
@@ -594,8 +618,8 @@
     {
       "file": "mtto-standup/scripts/revisar.js",
       "source": "claude",
-      "originalSha256": "dc21120cb8fbb63d332fd568482b607c2fc6ce513cc2cf2874863e884c835170",
-      "adaptedSha256": "8dde51a962d6ff5a24acf4e2d90bd04d3ebc6e38cdfdab41e531f61ab95e3425"
+      "originalSha256": "7ad49165f0c4cf396d642780453d6e25915156ac150bb5c17eedfdadd86143e9",
+      "adaptedSha256": "492591d9c43b8fa397c65547a77c05e82c9e25e675054380ef8896908c0cca44"
     },
     {
       "file": "rcalidad/GUIA_CANAL.md",
@@ -606,8 +630,8 @@
     {
       "file": "rcalidad/SKILL.md",
       "source": "claude",
-      "originalSha256": "d30232f117db4da6eb9dc0f83f83419db3b1f42d28c138e06fdc7141a5a80e26",
-      "adaptedSha256": "03f8bd5595d3d7508359a4864ca9eceb4fa6e60c36d88177f86c4dd9c0b1a9c7"
+      "originalSha256": "490fb688092fbf7b56fbedfd393fa383e5854faf6f8b32de2b5be9259c8af244",
+      "adaptedSha256": "1a92d2d0c0ee3d5c70993fa55a6ea54966849671f7e729c549dc38ac84cee514"
     },
     {
       "file": "rcalidad/scripts/comun.js",
@@ -648,14 +672,20 @@
     {
       "file": "rfallos/SKILL.md",
       "source": "claude",
-      "originalSha256": "48b2b45acf790469f2e566e1aae09b63b2cb4b344d0d5228847fe9359c2ac87b",
-      "adaptedSha256": "1f2147c5033606e0ca22140fbc15495a448b8d31da3ba347c3e0741e2d3ffe2e"
+      "originalSha256": "e903eb2fbae4e4abc4457b29f7ce4e14f1169ab11a9159cf6c85c06106b5a71e",
+      "adaptedSha256": "a020585de94a636edb0524cea9ca03003ea743656704e0cc0fb11f3e55d11c4d"
     },
     {
       "file": "rfallos/scripts/comun.js",
       "source": "claude",
       "originalSha256": "63d59015b4b6613df8cd7075761f81380ea05797a1f33e4b94fb5b620300ac2f",
       "adaptedSha256": "aef6f6a1f06eba9853d3fa4db2797b81226e1ce88844b1038426631b639c4122"
+    },
+    {
+      "file": "rfallos/scripts/exportar.js",
+      "source": "claude",
+      "originalSha256": "75c5bf264616d164763aa29065b3ef7fb54c8c655c587b97d46629db4e1d8d92",
+      "adaptedSha256": "75c5bf264616d164763aa29065b3ef7fb54c8c655c587b97d46629db4e1d8d92"
     },
     {
       "file": "rfallos/scripts/extraer.js",
@@ -712,10 +742,16 @@
       "adaptedSha256": "1d5e9f9e8426a89ce682acadccbb1eb0c3617ed2bd2764ef4ad389179dae4341"
     },
     {
+      "file": "vtiger/SKILL.md",
+      "source": "claude",
+      "originalSha256": "a7c553a5a5e24ba1cf6416bbdc217ab2e94cc4a24237a42074dc314be0ff65bb",
+      "adaptedSha256": "9df7f783111fba7481e0fb60d4f0ebb4f11d8a394f565f2ddff8faa9f911cc42"
+    },
+    {
       "file": "mtto-comun/README.md",
       "source": "claude",
-      "originalSha256": "899797c653e062e77722ce75e36a269ef5079b71dec7844ec1c1e92bdfbefac5",
-      "adaptedSha256": "59605bc3a9ce13791fb4b44590e191739b9137a503b252fbdb49c4ffef267dbd"
+      "originalSha256": "a84e0b85a9f229a16f493085546d1695161e53b261dfa1ba130bcd24f86db8ae",
+      "adaptedSha256": "855b5b772aaa598cc62d24e734a643aaf7691b97a048b01522d889ce4b5153e2"
     },
     {
       "file": "mtto-comun/canal.js",
@@ -728,6 +764,24 @@
       "source": "claude",
       "originalSha256": "270b0e669ca3813a2612d7db25b406ff1fc71bb3de2d99ea2bec415657a436bd",
       "adaptedSha256": "f9a5a152d859a80a634b3bd6448b99674dd9b8c5e606c69bd19d7c3118efe5b4"
+    },
+    {
+      "file": "mtto-comun/correos.js",
+      "source": "claude",
+      "originalSha256": "2168fe19300b659b4cf6dcd6d8c321e70d2a6fe994ab04dbce05532339bd8d43",
+      "adaptedSha256": "2168fe19300b659b4cf6dcd6d8c321e70d2a6fe994ab04dbce05532339bd8d43"
+    },
+    {
+      "file": "mtto-comun/correos.md",
+      "source": "claude",
+      "originalSha256": "b8dac61a17ddcc23341360a9cede172833ab0914c7f67d7dc13e46580d5fc64b",
+      "adaptedSha256": "69aff7f01d8954f9d8e605e5da9eb6faf70c5e387e88b535e284f6d1df05f51b"
+    },
+    {
+      "file": "mtto-comun/correos.ps1",
+      "source": "claude",
+      "originalSha256": "6a66e6627647f6e38dc1053fa74870bb2ca251ea156fd0bec66d438abc01f275",
+      "adaptedSha256": "6a66e6627647f6e38dc1053fa74870bb2ca251ea156fd0bec66d438abc01f275"
     },
     {
       "file": "mtto-comun/equipo.js",
@@ -770,37 +824,15 @@
       "source": "claude",
       "originalSha256": "bd6efcfe7a7ba6a033c6b48d730481f7ba09c5f05763c90c78a63f18c184c0bc",
       "adaptedSha256": "3b43bdf2ea78ca9eeb7f58985b64c9984adf565f7ff18667ce5d6dfe40f7497b"
+    },
+    {
+      "file": "mtto-comun/vtiger.js",
+      "source": "claude",
+      "originalSha256": "827f6c880d3e446a22c26c0217262e0bc8a4b327eca13364af37b7422716a7fb",
+      "adaptedSha256": "827f6c880d3e446a22c26c0217262e0bc8a4b327eca13364af37b7422716a7fb"
     }
   ],
   "adaptations": [
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "C:\\Users\\jorge\\.claude\\skills"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "/^model: .+\\n/gm"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "Usa `WebSearch` (cárgalo con ToolSearch si aparece como diferido)"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "subagentes `general-purpose` en paralelo"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "herramienta Bash"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": "```bash"
-    },
-    {
-      "file": "actualizar-backlog/SKILL.md",
-      "rule": " > /dev/null"
-    },
     {
       "file": "comisiones-colaboradores/SKILL.md",
       "rule": "C:\\Users\\jorge\\.claude\\skills"
@@ -815,7 +847,7 @@
     },
     {
       "file": "comisiones-colaboradores/SKILL.md",
-      "rule": "Usa la herramienta PowerShell con un timeout de unos 120000 ms."
+      "rule": "Usa la herramienta PowerShell con un timeout de unos 180000 ms."
     },
     {
       "file": "comisiones-correos/SKILL.md",
@@ -844,6 +876,10 @@
     {
       "file": "comisiones-final/SKILL.md",
       "rule": "Usa la herramienta PowerShell con un timeout amplio (unos 300000 ms)."
+    },
+    {
+      "file": "comisiones-final/SKILL.md",
+      "rule": "Usa la herramienta PowerShell con un timeout de unos 120000 ms."
     },
     {
       "file": "comisiones-final/SKILL.md",
@@ -919,6 +955,10 @@
     },
     {
       "file": "mtto-aca/SKILL.md",
+      "rule": "C:/Users/jorge/.claude/skills"
+    },
+    {
+      "file": "mtto-aca/SKILL.md",
       "rule": "/^model: .+\\n/gm"
     },
     {
@@ -927,11 +967,23 @@
     },
     {
       "file": "mtto-aca/SKILL.md",
-      "rule": "La ruta de la imagen es la que aparece en `[Image: source: ...]` del mensaje."
+      "rule": "```bash"
+    },
+    {
+      "file": "mtto-aca/SKILL.md",
+      "rule": "`-Imagen` es la ruta que aparece en `[Image: source: ...]` del mensaje; sin captura, no lo pases."
     },
     {
       "file": "mtto-acuerdos/SKILL.md",
       "rule": "C:\\Users\\jorge\\.claude\\skills"
+    },
+    {
+      "file": "mtto-acuerdos/SKILL.md",
+      "rule": "C:/Users/jorge/.claude/skills"
+    },
+    {
+      "file": "mtto-acuerdos/SKILL.md",
+      "rule": "```bash"
     },
     {
       "file": "mtto-acuerdos/SKILL.md",
@@ -960,6 +1012,14 @@
     {
       "file": "mtto-docu/SKILL.md",
       "rule": "$env:USERPROFILE\\.claude\\skills"
+    },
+    {
+      "file": "mtto-docu/SKILL.md",
+      "rule": "%USERPROFILE%\\.claude\\skills"
+    },
+    {
+      "file": "mtto-docu/SKILL.md",
+      "rule": "$USERPROFILE/.claude/skills"
     },
     {
       "file": "mtto-docu/SKILL.md",
@@ -1186,6 +1246,26 @@
       "rule": "Abre tú con Read"
     },
     {
+      "file": "vtiger/SKILL.md",
+      "rule": "C:\\Users\\jorge\\.claude\\skills"
+    },
+    {
+      "file": "vtiger/SKILL.md",
+      "rule": "C:/Users/jorge/.claude/skills"
+    },
+    {
+      "file": "vtiger/SKILL.md",
+      "rule": "/^model: .+\\n/gm"
+    },
+    {
+      "file": "vtiger/SKILL.md",
+      "rule": "```bash"
+    },
+    {
+      "file": "vtiger/SKILL.md",
+      "rule": "cd \"C:/Users/jorge/Dropbox/Proyectos/MelissaVirtual/MelissaVirtualAPI\" && dotnet build -v q && ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build --no-launch-profile --urls http://localhost:5240"
+    },
+    {
       "file": "mtto-comun/README.md",
       "rule": "C:\\Users\\jorge\\.claude\\skills"
     },
@@ -1220,6 +1300,14 @@
     {
       "file": "mtto-comun/canal.md",
       "rule": "node …/mtto-rendimiento/scripts/datos.js"
+    },
+    {
+      "file": "mtto-comun/correos.md",
+      "rule": "C:/Users/jorge/.claude/skills"
+    },
+    {
+      "file": "mtto-comun/correos.md",
+      "rule": "```bash"
     }
   ]
 }

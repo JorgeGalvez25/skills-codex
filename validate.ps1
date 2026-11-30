@@ -4,6 +4,9 @@ $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path -Parent $MyInvocation.MyCommand.Path }
 $manifest = Get-Content -LiteralPath (Join-Path $Root 'sources.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $problems = New-Object System.Collections.Generic.List[string]
+foreach ($name in @('actualizar-backlog', 'descomprimir-descargas')) {
+    if ($manifest.skills -contains $name -or @($manifest.files | Where-Object { $_.file.StartsWith($name + '/') }).Count) { $problems.Add("Skill excluida: $name") }
+}
 foreach ($entry in $manifest.files) {
     $file = Join-Path $Root $entry.file
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { $problems.Add("Falta $($entry.file)"); continue }
