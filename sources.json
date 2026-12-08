@@ -1,5 +1,5 @@
 {
-  "claudeCommit": "02b7d84b9bc908df86cc1e0e93c7d4748b48fbe6",
+  "claudeCommit": "ac9ecbe9ca488c0270596487761fc7425d02d87c",
   "antigravityCommit": "d6d3bc40ded13f77435c0ae42bea5ff0f6c4c03a",
   "skills": [
     "comisiones-colaboradores",
@@ -9,6 +9,7 @@
     "limpieza-equipo",
     "mtto-aca",
     "mtto-acuerdos",
+    "mtto-capturas",
     "mtto-docu",
     "mtto-fechas",
     "mtto-quincenal",
@@ -18,7 +19,8 @@
     "rcalidad",
     "rfallos",
     "rpdf",
-    "vtiger"
+    "vtiger",
+    "vtiger-registro"
   ],
   "files": [
     {
@@ -180,14 +182,14 @@
     {
       "file": "mtto-aca/SKILL.md",
       "source": "claude",
-      "originalSha256": "c6130a0cf522826187a2d45c1f58d29a124ad5414a10bf68ee35800e7f60e30c",
-      "adaptedSha256": "2e534bd118d6cceabcf0f7e7f2fb0672fd8f3be6ab6f589221569052baa3288b"
+      "originalSha256": "2efb7a1d3f0aa989d7afeb47c652c8c175844b294d6a8fb5ebc2c07fec2afa94",
+      "adaptedSha256": "68953d7a575ce7ee492ee790234b3f328f771ad2848cf668a38f5af9802e74de"
     },
     {
       "file": "mtto-aca/scripts/aca.ps1",
       "source": "claude",
-      "originalSha256": "0a9b7da97b3f17e960d04e3921a9058fd7eb56da8329a27968b859077131878d",
-      "adaptedSha256": "0a9b7da97b3f17e960d04e3921a9058fd7eb56da8329a27968b859077131878d"
+      "originalSha256": "957ed09993299849bdac7762e9fcfd3b834ea1cb476b439fe86dac01205c467c",
+      "adaptedSha256": "957ed09993299849bdac7762e9fcfd3b834ea1cb476b439fe86dac01205c467c"
     },
     {
       "file": "mtto-acuerdos/SKILL.md",
@@ -244,10 +246,46 @@
       "adaptedSha256": "a9e7ac4997c11367bac50bb3ba6c6a2df699da709801a10953e4413599ce4ccb"
     },
     {
+      "file": "mtto-capturas/SKILL.md",
+      "source": "claude",
+      "originalSha256": "5a4a0841d8f756b152ab6588e66c54cee848d64c703a9bfae5413383736d787a",
+      "adaptedSha256": "47dcaa09db9cf37019a030274705b6211a110ba1c71a2f61386e30ac302f09d2"
+    },
+    {
+      "file": "mtto-capturas/scripts/Capturar-Formulario.ps1",
+      "source": "claude",
+      "originalSha256": "6b9ef4e7846f675a6e573fefe1e6e329fbeb32a9167b1482ecf42e296e877a29",
+      "adaptedSha256": "3fcb789411c358a7107f62bb973d1a6eaedd0a2ba04832e9d7f85337330c1e23"
+    },
+    {
+      "file": "mtto-capturas/scripts/Capturar-Web.ps1",
+      "source": "claude",
+      "originalSha256": "93956d4ca326d28cb9b10edf99ef1b0d52277a9e439f048afc3b1fde3f7a02ca",
+      "adaptedSha256": "2600a00c0c7546ef0d8b84c5a07752b1d5f09ef61f21ef0e92b131572c3fff8b"
+    },
+    {
+      "file": "mtto-capturas/scripts/Marcar-Captura.ps1",
+      "source": "claude",
+      "originalSha256": "d775415231d8391886298af4a5eb8505bfff2a6791a83167c33b22109a8c51e7",
+      "adaptedSha256": "4777ce7570fddd1b321b91fba8cc98d9932b8beffa3772eb0a09582975191495"
+    },
+    {
+      "file": "mtto-capturas/scripts/New-DemoFormulario.ps1",
+      "source": "claude",
+      "originalSha256": "4c4965a8611bd7f73af478676cd2f53ba1d0e8fe85ff3d230ade2491cc3f722c",
+      "adaptedSha256": "bb2ff55c9af84f35a6f52a6e4e509c3757789d3b7b2140efdced1daa212d2e66"
+    },
+    {
+      "file": "mtto-capturas/scripts/New-DemoWinForms.ps1",
+      "source": "claude",
+      "originalSha256": "cd16162a9f988ff50d1730902a1748fa635911b0444bcf03982ef3e20b4fb9b8",
+      "adaptedSha256": "9a90c284eabc505648eb8d4ef7e18b08811d71cbd937889c6a12b752dc89018d"
+    },
+    {
       "file": "mtto-docu/SKILL.md",
       "source": "claude",
-      "originalSha256": "71b3323dbeccf4d149465be98d6594f8d8607aa23f11fb1e1a8e30d5ed722035",
-      "adaptedSha256": "165a4afb461e5182a77350cf5937cf423365b5a46c4d33220e903199329256e8"
+      "originalSha256": "0f76e44146b764375e2eaf95a9939ff77451409ae61c36e2896147d6cb61cfd0",
+      "adaptedSha256": "4c778fc9b54949b3bfa50b4ce2e4f33f77ccefb142bb2e62eeea78081bf9042f"
     },
     {
       "file": "mtto-docu/plantillas/Plantilla-RevisionInterna.md",
@@ -294,14 +332,14 @@
     {
       "file": "mtto-docu/scripts/Get-CambiosTT.ps1",
       "source": "claude",
-      "originalSha256": "5bd0a9c91fc9bc0a636d45cf9348ca0e9a16febe2696fc70f974eb6edefa32bb",
-      "adaptedSha256": "5bd0a9c91fc9bc0a636d45cf9348ca0e9a16febe2696fc70f974eb6edefa32bb"
+      "originalSha256": "64008d951b35b4e55dc2cabd2f5e559ba7b2c3390d48daa1f77f8c5cbe8eb132",
+      "adaptedSha256": "64008d951b35b4e55dc2cabd2f5e559ba7b2c3390d48daa1f77f8c5cbe8eb132"
     },
     {
       "file": "mtto-docu/scripts/New-InformeDistribuidor.ps1",
       "source": "claude",
-      "originalSha256": "2cb7d9154a28f73bc6f69680bae9c342be928ca61df30cdee43e7f8b597812d9",
-      "adaptedSha256": "2cb7d9154a28f73bc6f69680bae9c342be928ca61df30cdee43e7f8b597812d9"
+      "originalSha256": "1753f07650117889472048e4581b1bfcffd762dce42c4744967ecd9602bb6cb4",
+      "adaptedSha256": "0e314f345b557eee01fcd051e628feafc4dc633b5ac1f98f6555d5d62cedee8f"
     },
     {
       "file": "mtto-docu/scripts/Test-InformeDistribuidor.ps1",
@@ -312,8 +350,8 @@
     {
       "file": "mtto-fechas/SKILL.md",
       "source": "claude",
-      "originalSha256": "d07153c27461beb344300f6a86928e10fc80891c5dc51002efb640dca2c24116",
-      "adaptedSha256": "f7d8937859ed5c1be97bea7a3fb7d0494ee27576917eb6ccb9f7e069ea1d8ec8"
+      "originalSha256": "4cb5e2bdab7bfb071fd88c932d61bfb4998df30debbf7aa92abf1020659f932a",
+      "adaptedSha256": "08c30e65ef3c5dd3752c6fa594a5e6e76c8bbefd87721812ca1bf5573113cf59"
     },
     {
       "file": "mtto-quincenal/SKILL.md",
@@ -432,8 +470,8 @@
     {
       "file": "mtto-standup/SKILL.md",
       "source": "claude",
-      "originalSha256": "d048d8832c1614eeb8ad28ef35ce405ac7e65846d80f5bf87e9b047dca7a11d1",
-      "adaptedSha256": "3f9ff62f9451da3b0a71ca2db183b1264b217b9e7e2dfa2a81c7c5905336e65f"
+      "originalSha256": "2e0e439ec0c64e3870b7fe9c98705b60ee021994409cf4e43171ad4b4df7dff7",
+      "adaptedSha256": "aba1b6d27e38fa1469c8726291c67f0ee3947e83722f5e0f98d5099f3afa8e15"
     },
     {
       "file": "mtto-standup/pruebas/aclaraciones.json",
@@ -744,14 +782,38 @@
     {
       "file": "vtiger/SKILL.md",
       "source": "claude",
-      "originalSha256": "a7c553a5a5e24ba1cf6416bbdc217ab2e94cc4a24237a42074dc314be0ff65bb",
-      "adaptedSha256": "9df7f783111fba7481e0fb60d4f0ebb4f11d8a394f565f2ddff8faa9f911cc42"
+      "originalSha256": "478de2913a231a39b30fc51974e221275e9f10870af9146514b01dc67a3c8888",
+      "adaptedSha256": "0cbde0f584b5d4cdd25a1ca80f41971e6700d0dc52e12e66809fd2547c06325d"
+    },
+    {
+      "file": "vtiger-registro/SKILL.md",
+      "source": "claude",
+      "originalSha256": "f77a1a0dcb70b2f8fca810f80f1a1f7c6bfa4cab1ec54b869c1672c61d73ca32",
+      "adaptedSha256": "4f280f68cf75db3fef8446fe639d092865487cc6feb14bbb581c0a04954b4fe7"
+    },
+    {
+      "file": "vtiger-registro/plantillas/SolicitudDeCambio.docx",
+      "source": "claude",
+      "originalSha256": "415728add0f4680060acc7212c8c60019d4a7b8fe396caae714a8adb9b149332",
+      "adaptedSha256": "415728add0f4680060acc7212c8c60019d4a7b8fe396caae714a8adb9b149332"
+    },
+    {
+      "file": "vtiger-registro/scripts/correo.ps1",
+      "source": "claude",
+      "originalSha256": "493d666f59bf19740a5a6f3f96ef3de5d07a819eba6e130139c402a0ec94dc1e",
+      "adaptedSha256": "493d666f59bf19740a5a6f3f96ef3de5d07a819eba6e130139c402a0ec94dc1e"
+    },
+    {
+      "file": "vtiger-registro/scripts/solicitud.py",
+      "source": "claude",
+      "originalSha256": "6ec3477f1d30cf0408702b708c7e216adfd4b65ef1c1cc78829f360d3e879085",
+      "adaptedSha256": "6ec3477f1d30cf0408702b708c7e216adfd4b65ef1c1cc78829f360d3e879085"
     },
     {
       "file": "mtto-comun/README.md",
       "source": "claude",
-      "originalSha256": "a84e0b85a9f229a16f493085546d1695161e53b261dfa1ba130bcd24f86db8ae",
-      "adaptedSha256": "855b5b772aaa598cc62d24e734a643aaf7691b97a048b01522d889ce4b5153e2"
+      "originalSha256": "5bf60094d89b407e687e66103714b35f4118b20f1764ea16911ef3757fa235e4",
+      "adaptedSha256": "e6d1fd95d3e79e6c6ea1ce91dcd2751efceb24c8adfed707b043877a943f5d06"
     },
     {
       "file": "mtto-comun/canal.js",
@@ -822,14 +884,14 @@
     {
       "file": "mtto-comun/vocabulario.md",
       "source": "claude",
-      "originalSha256": "bd6efcfe7a7ba6a033c6b48d730481f7ba09c5f05763c90c78a63f18c184c0bc",
-      "adaptedSha256": "3b43bdf2ea78ca9eeb7f58985b64c9984adf565f7ff18667ce5d6dfe40f7497b"
+      "originalSha256": "0e2d1fafeefb7130b7d4185ede2c54b70ffd9ce7d0b4267eace75711e90ee04a",
+      "adaptedSha256": "cafd1105b07e63fb80914d72dd8b6dabe4c21ba70e5eef73dd973a29008bf5b3"
     },
     {
       "file": "mtto-comun/vtiger.js",
       "source": "claude",
-      "originalSha256": "827f6c880d3e446a22c26c0217262e0bc8a4b327eca13364af37b7422716a7fb",
-      "adaptedSha256": "827f6c880d3e446a22c26c0217262e0bc8a4b327eca13364af37b7422716a7fb"
+      "originalSha256": "1e09f48f1ca9c5431cd98a82e4fe58697c9adfea668913c079e347d31d152db9",
+      "adaptedSha256": "1e09f48f1ca9c5431cd98a82e4fe58697c9adfea668913c079e347d31d152db9"
     }
   ],
   "adaptations": [
@@ -1008,6 +1070,18 @@
     {
       "file": "mtto-acuerdos/scripts/asignar.ps1",
       "rule": "$cache = Join-Path (Split-Path $PSScriptRoot -Parent) 'references\\historial.csv'"
+    },
+    {
+      "file": "mtto-capturas/SKILL.md",
+      "rule": "$env:USERPROFILE\\.claude\\skills"
+    },
+    {
+      "file": "mtto-capturas/SKILL.md",
+      "rule": "/^model: .+\\n/gm"
+    },
+    {
+      "file": "mtto-capturas/SKILL.md",
+      "rule": "ábrelo con Read"
     },
     {
       "file": "mtto-docu/SKILL.md",
@@ -1264,6 +1338,22 @@
     {
       "file": "vtiger/SKILL.md",
       "rule": "cd \"C:/Users/jorge/Dropbox/Proyectos/MelissaVirtual/MelissaVirtualAPI\" && dotnet build -v q && ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build --no-launch-profile --urls http://localhost:5240"
+    },
+    {
+      "file": "vtiger-registro/SKILL.md",
+      "rule": "C:\\Users\\jorge\\.claude\\skills"
+    },
+    {
+      "file": "vtiger-registro/SKILL.md",
+      "rule": "C:/Users/jorge/.claude/skills"
+    },
+    {
+      "file": "vtiger-registro/SKILL.md",
+      "rule": "/^model: .+\\n/gm"
+    },
+    {
+      "file": "vtiger-registro/SKILL.md",
+      "rule": "AskUserQuestion"
     },
     {
       "file": "mtto-comun/README.md",

@@ -1,6 +1,6 @@
 # Skills personales de Codex
 
-Adaptación de las 17 skills versionadas de Claude, autor original, siguiendo los criterios de `C:\Users\jorge\Dropbox\Sync-Skills.ps1` y `GEMINI.md` de Antigravity. Incluye `vtiger` y los recursos compartidos de `mtto-comun`, que no es una skill independiente. Se excluyen `actualizar-backlog`, `descomprimir-descargas` y Better Claude según `AGENTS.md`. Los archivos originales y los de Antigravity permanecen intactos.
+Adaptación de las 19 skills versionadas de Claude, autor original, siguiendo los criterios de `C:\Users\jorge\Dropbox\Sync-Skills.ps1` y `GEMINI.md` de Antigravity. Incluye `vtiger` y los recursos compartidos de `mtto-comun`, que no es una skill independiente. Se excluyen `actualizar-backlog`, `descomprimir-descargas` y Better Claude según `AGENTS.md`. Los archivos originales y los de Antigravity permanecen intactos.
 
 `sources.json` registra los commits consultados y las huellas SHA-256 de cada archivo original y adaptado. Se usa el contenido de trabajo de los archivos seguidos por Git; no se importan archivos no seguidos, dependencias, credenciales ni aclaraciones personales. Claude tiene prioridad como origen; una skill exclusiva de Antigravity se importa solo si está versionada.
 
@@ -14,7 +14,7 @@ Las adaptaciones se mantienen en `sync-skills.cjs`: rutas absolutas de Codex, he
 
 ## Instalación
 
-El repositorio reside directamente en `C:\Users\jorge\.codex\skills`; las 17 skills son carpetas reales, sin enlaces a Dropbox. No se reemplazan `.system`, `commit` ni las carpetas compartidas de Antigravity. Abrir una sesión nueva para refrescar el catálogo de skills.
+El repositorio reside directamente en `C:\Users\jorge\.codex\skills`; las 19 skills son carpetas reales, sin enlaces a Dropbox. No se reemplazan `.system`, `commit` ni las carpetas compartidas de Antigravity. Abrir una sesión nueva para refrescar el catálogo de skills.
 
 Los paquetes Node se instalan con `npm ci` desde la carpeta `scripts` de cada skill que tenga `package-lock.json`. Se requieren Excel/Word/Outlook y los permisos correspondientes para los flujos que los usan. La validación no ejecuta reportes productivos, borradores, limpieza del sistema ni operaciones de Azure DevOps.
 

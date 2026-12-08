@@ -104,6 +104,7 @@ for (const name of [...skillNames, ...resourceNames]) {
         r(/^(node .+?) > "([^"\n]+)"$/gm, '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n$salidaJson = & $1\nif ($LASTEXITCODE -ne 0) { throw "Falló el script Node" }\n[IO.File]::WriteAllText("$2", ($salidaJson -join "`n"), [Text.UTF8Encoding]::new($false))');
         r('Lee `$MES\\externos.PDF` con la herramienta Read.', 'Lee `$MES\\externos.PDF` con las herramientas de PDF disponibles; extrae texto y verifica visualmente las páginas necesarias.');
         r('Abre tú con Read', 'Abre tú con `view_image`');
+        r('ábrelo con Read', 'ábrelo con `view_image`');
         r('(`Grep` de `^====` y luego `Read` con offset)', '(busca `^====` con `rg` y lee los rangos con `Get-Content -Encoding UTF8`)');
         r('con `Grep`', 'con `rg`');
         r('con Read y `allow_large: true`', 'con `Get-Content -Encoding UTF8` y un presupuesto de salida suficiente');
